@@ -1,0 +1,1860 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b3026">
+<title>모여봐요! 사회과 오락실!</title>
+<meta name="description" content="바코드 복권, 사회 퀴즈, 랜덤 경품 룰렛을 즐기는 레트로 오락실">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#10132b;--bg2:#171a37;--panel:#202744;--line:#44516d;--yellow:#ffda68;--orange:#ffad56;--pink:#ff6b9c;--cyan:#5be4da;--mint:#9cf0c7;--white:#fff8e8;--muted:#a8b1cc;--red:#ff7177;--green:#7de6b2;--shadow:6px 6px 0 #0a0e23;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--white);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.65}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.26;background-image:linear-gradient(transparent 97%,#304063 100%),linear-gradient(90deg,transparent 97%,#304063 100%);background-size:36px 36px;mask-image:linear-gradient(to bottom,#000 10%,transparent 95%);z-index:-1}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 4px,rgba(0,0,0,.10) 5px);opacity:.18;z-index:20}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55;filter:grayscale(.3)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+a{color:var(--cyan)}
+.layout{max-width:1260px;margin:0 auto;padding:20px 24px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.mini-logo{font-family:"Do Hyeon",sans-serif;font-size:19px;letter-spacing:.2px;color:var(--yellow);text-decoration:none;white-space:nowrap}
+.mini-logo .coin{display:inline-flex;border:2px solid #f5c260;color:#19213e;background:#ffcd58;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;box-shadow:2px 2px 0 #b96436;font-weight:bold;margin-right:5px}
+.navbar{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{border:2px solid #444b70;border-radius:12px;padding:8px 14px;background:#202542;color:#d4dafa;font-weight:800;transition:.18s}
+.nav-btn:hover,.nav-btn.active{border-color:var(--yellow);background:#ffda68;color:#1d203c;transform:translateY(-1px)}
+.sign{position:relative;border:5px solid #6c3f62;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#38456d 0%,#22243f 58%,#181c35 95%);text-align:center;padding:30px 20px 32px;overflow:hidden;box-shadow:0 9px 0 #0b0d20,0 0 0 4px #131629,0 0 45px #e86ea022;margin-bottom:30px}
+.sign:before{content:"";position:absolute;inset:8px;border:2px dashed #e7a45a88;border-radius:12px;pointer-events:none}
+.bulbs{display:flex;position:absolute;inset:5px 6px auto;justify-content:space-around;pointer-events:none}
+.bulb{width:11px;height:11px;border-radius:50%;background:#ffdf7d;box-shadow:0 0 13px 3px #ffda72;animation:blink 1.6s infinite alternate}
+.bulb:nth-child(even){background:#f775a5;box-shadow:0 0 13px 2px #fc77a2;animation-delay:.8s}
+@keyframes blink{from{opacity:.7}to{opacity:1;filter:brightness(1.35)}}
+.sign .eyebrow{position:relative;display:inline-block;color:var(--cyan);font-weight:900;letter-spacing:4px;font-size:12px;margin:16px 0 2px}
+.sign h1{position:relative;margin:5px 0 2px;line-height:1.04;font-family:"Black Han Sans","Do Hyeon",sans-serif;font-weight:400;font-size:clamp(40px,7.1vw,83px);color:#fff5c6;-webkit-text-stroke:1.5px #302342;text-shadow:0 5px 0 #e85e76,0 10px 0 #8b3e76,4px 15px 0 #0d1537,0 0 35px #fcb05b77}
+.sign h1 span{color:#ffdc75}
+.sign .sub{position:relative;font-family:"Do Hyeon",sans-serif;font-size:clamp(17px,2.3vw,24px);letter-spacing:1.4px;margin:14px auto 0;color:#dfe9f8}
+.sign .spark{position:absolute;color:var(--yellow);font-size:31px;filter:drop-shadow(0 0 10px #ffd875)}
+.sign .spark.a{left:10%;top:27%}.sign .spark.b{right:10%;top:34%;color:var(--pink)}
+.sign .spark.c{left:17%;bottom:15%;font-size:20px;color:var(--cyan)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid #65708a;border-radius:99px;color:#e8edfb;background:#303953;font-weight:800;font-size:12px}
+.kicker{font-weight:900;color:var(--cyan);font-size:12px;letter-spacing:3px}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(270px,.72fr);gap:24px;align-items:start}
+.panel{background:linear-gradient(155deg,#26304e,#1b233c 80%);border:2px solid #526183;border-radius:21px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:2px solid #4a5673;padding:17px 22px;background:#2a3555}
+.panel-title{font-family:"Do Hyeon",sans-serif;font-size:23px;line-height:1.25;margin:0}
+.panel-body{padding:25px}
+.screen{padding:7px;background:#0a1027;border:6px solid #3a4869;border-radius:21px;box-shadow:inset 0 0 0 3px #080e23,0 7px 0 #10172b}
+.screen-inner{min-height:395px;border:2px solid #5b7f99;border-radius:11px;padding:clamp(19px,3vw,32px);background:radial-gradient(ellipse at 50% 25%,#203c54 0%,#14283f 55%,#102037 100%);position:relative}
+.screen-inner:before{content:"";position:absolute;inset:0;opacity:.3;pointer-events:none;background-image:radial-gradient(#5e9eaa 1px,transparent 1px);background-size:19px 19px}
+.screen-inner>*{position:relative}
+.kiosk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:25px}
+.step-tracker{display:flex;gap:6px;justify-content:space-between;max-width:360px;margin:0 auto 24px}
+.step{flex:1;height:6px;border-radius:9px;background:#46536b}
+.step.active{background:var(--yellow);box-shadow:0 0 10px #ffda6888}
+.center{text-align:center}
+.display-heading{font-family:"Do Hyeon",sans-serif;font-size:clamp(29px,4vw,40px);line-height:1.28;margin:8px 0 8px}
+.body-copy{color:#d0daee;font-size:14px;margin:7px 0 19px}
+.pixel-ticket{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;border:3px solid var(--yellow);border-radius:12px;width:116px;height:107px;transform:rotate(-8deg);background:linear-gradient(145deg,#ffdf88,#ffad7b);box-shadow:5px 6px 0 #16243e;margin:15px 0 18px;color:#2d2a3b}
+.pixel-ticket .barcode{height:35px;width:66px;background:repeating-linear-gradient(90deg,#24253b 0 2px,transparent 2px 5px,#24253b 5px 6px,transparent 6px 9px)}
+.pixel-ticket strong{font-family:"Do Hyeon";font-size:20px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field-label{font-size:13px;font-weight:900;color:#e4eaff}
+.input,.select,.textarea{width:100%;border:2px solid #5b6986;background:#111a31;border-radius:10px;padding:12px 13px;color:var(--white);outline:0;min-height:47px}
+.input::placeholder,.textarea::placeholder{color:#8190b1}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #5be4da1d}
+.textarea{resize:vertical;min-height:77px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid #131729;border-radius:12px;padding:11px 17px;min-height:46px;background:#3b4462;color:white;font-weight:900;line-height:1.3;text-decoration:none;box-shadow:0 4px 0 #0a1025;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 6px 0 #0a1025}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #0a1025}
+.btn-primary{background:var(--yellow);color:#2c273a}
+.btn-pink{background:var(--pink);color:#231e33}
+.btn-cyan{background:var(--cyan);color:#182f40}
+.btn-red{background:#d65b78;color:#fff}
+.btn-small{padding:6px 11px;min-height:33px;font-size:12px;border-radius:8px}
+.btn-ghost{border:2px solid #5f7295;background:transparent;color:#e1eaff}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .grow{flex:1}
+.scan-input{display:flex;gap:9px;max-width:510px;margin:0 auto}
+.scan-input input{flex:1;min-width:0;font-size:17px;font-weight:800;letter-spacing:1px;text-align:center}
+.note{font-size:12px;color:var(--muted)}
+.notice{padding:12px 15px;border:1px solid #6b7397;background:#30334c;border-radius:10px;font-size:13px;color:#e5e9f8}
+.notice.warn{border-color:#e69b60;background:#533b3d;color:#ffe6bf}
+.notice.good{border-color:#70cdbd;background:#254a4d;color:#dffef6}
+.message{margin:14px 0;font-weight:800;font-size:14px}
+.message.error{color:#ffadb5}.message.success{color:#b5f8dc}
+.side-stack{display:grid;gap:22px}
+.side-card{padding:22px}
+.side-card h3{font-family:"Do Hyeon";font-size:23px;margin:0 0 9px}
+.side-card ol{padding-left:22px;margin:9px 0;color:#d3dcef}
+.side-card li{padding:5px 0}
+.side-card li::marker{color:var(--yellow);font-weight:bold}
+.coin-slot{height:38px;border:4px solid #59647e;border-radius:8px;background:#0e142a;box-shadow:inset 0 0 0 3px #060c1e;margin:15px auto 8px;max-width:180px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:3px;color:var(--yellow);font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#121c35;border:1px solid #4e5c79;border-radius:12px;padding:12px 9px;text-align:center}
+.stat b{display:block;color:var(--yellow);font:29px "Do Hyeon";line-height:1.2}
+.stat span{font-size:11px;color:#b8c4dc;font-weight:800}
+.tiny-head{font-family:"Do Hyeon";font-size:20px;margin:0 0 12px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:24px}
+.answer{min-height:73px;text-align:left;display:flex;align-items:center;gap:11px;border:2px solid #586d8b;border-radius:12px;color:#fff;background:#243955;padding:12px 13px;font-weight:800}
+.answer .number{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border:2px solid #6b8ba6;border-radius:7px;color:var(--cyan);font:19px "Do Hyeon"}
+.answer:hover:not(:disabled){border-color:var(--cyan);background:#2a4c65}
+.answer.selected{background:#17494e;border-color:var(--cyan);box-shadow:0 0 0 2px #4fcec344}
+.answer.correct{background:#24563f;border-color:var(--green)}.answer.wrong{background:#63324a;border-color:var(--red)}
+.quiz-q{font-family:"Do Hyeon";font-size:clamp(27px,3.8vw,36px);line-height:1.42;margin:20px 0 11px;text-align:center;word-break:keep-all}
+.quiz-category{text-align:center;font-weight:900;color:#81f2e0;letter-spacing:2px;font-size:12px}
+.roulette-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.75fr);align-items:center;gap:16px;padding:10px 0}
+.wheel-box{aspect-ratio:1;max-width:460px;width:100%;margin:auto;position:relative;filter:drop-shadow(0 10px 0 #0d152d)}
+.wheel-box .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:5;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid #fff0ad;filter:drop-shadow(0 3px 2px #0c0f27)}
+.wheel{width:100%;height:100%;border:8px solid #ffdd8e;background:#172139;border-radius:50%;box-shadow:0 0 0 5px #cf6380,0 0 0 9px #232c4d,0 0 33px #ffdc7640;transition:none}
+.wheel.rotating{transition:transform 5.3s cubic-bezier(.14,.75,.12,1)}
+.wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff3a4;border:8px solid #f59870;box-shadow:0 0 0 4px #18203c;color:#34314a;font:25px "Do Hyeon";z-index:3}
+.wheel-readout{text-align:center}
+.wheel-readout h2{font-family:"Do Hyeon";font-size:31px;line-height:1.3;margin:10px 0}
+.prize-img{width:180px;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;border:5px solid #ffdb7b;box-shadow:5px 6px 0 #0b132d;background:#2f3759}
+.prize-placeholder{display:grid;place-items:center;background:linear-gradient(125deg,#fbc16e,#f77b95);color:#49294b;font:55px "Do Hyeon";margin:auto}
+.result-glow{color:var(--yellow);text-shadow:0 0 20px #ffd66877}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;width:7px;height:17px;top:-25px;animation:fall 3s linear forwards;opacity:.9}
+@keyframes fall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(480px) rotate(760deg);opacity:0}}
+.section-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:17px;background:#202744;border-bottom:2px solid #4c5a78}
+.tab{border-radius:8px;border:1px solid #5c6680;background:#26304a;color:#cfd7eb;padding:10px 13px;font-size:13px;font-weight:900}
+.tab.active{background:var(--yellow);border-color:var(--yellow);color:#24304a}
+.admin-layout{display:grid;grid-template-columns:1fr;gap:18px}
+.admin-body{padding:24px}
+.admin-box{background:#141e36;border:1px solid #475879;border-radius:16px;padding:22px;margin-bottom:20px}
+.admin-box h3{margin:0 0 14px;font-family:"Do Hyeon";font-size:23px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.full{grid-column:1/-1}
+.form-actions{margin-top:15px;display:flex;gap:9px;flex-wrap:wrap}
+.item-list{display:grid;gap:10px}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid #4a5673;background:#202a46;border-radius:12px;padding:13px 15px}
+.list-item h4{font-weight:900;font-size:15px;line-height:1.45;margin:0 0 4px;overflow-wrap:anywhere}
+.list-item p{font-size:12px;color:#b4c0dc;margin:2px 0}
+.list-item .actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;flex-shrink:0}
+.dot{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:6px;background:#5ee1b0}
+.dot.used{background:#fa8c8c}
+.muted{color:var(--muted)}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:900;color:var(--yellow);border:1px solid #7a7590;border-radius:7px;padding:1px 7px;margin-left:6px;background:#252c43}
+.prize-thumb{width:70px;height:70px;flex:0 0 70px;border-radius:11px;object-fit:cover;background:#364362;border:2px solid #56637e}
+.progress{height:10px;border-radius:15px;background:#10162d;overflow:hidden;margin-top:7px}
+.progress>div{height:100%;background:linear-gradient(90deg,#67dbda,#fee071);border-radius:15px}
+.quantity{color:#d7e4f8;font-weight:900;font-size:12px}
+.preview-thumb{max-width:180px;max-height:180px;border-radius:13px;border:3px solid #526384;object-fit:contain}
+.print-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.print-tools .field{min-width:170px;flex:1}
+.table-wrap{overflow-x:auto;border:1px solid #425172;border-radius:13px}
+.data-table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}
+.data-table th{background:#303b5a;color:var(--yellow);text-align:left;padding:12px;white-space:nowrap}
+.data-table td{border-top:1px solid #45516e;padding:12px;color:#e5e8f5}
+.data-table tbody tr:nth-child(even){background:#25304a}
+.empty{text-align:center;padding:28px 15px;color:#acb9d4;border:1px dashed #52617e;border-radius:12px}
+.lock-card{max-width:510px;margin:0 auto}
+.footer{text-align:center;color:#91a1bc;font-weight:700;font-size:12px;margin-top:32px}
+.toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translate(-50%,20px);max-width:calc(100vw - 40px);width:max-content;padding:12px 18px;border:2px solid var(--yellow);border-radius:13px;background:#202e49;color:#fff;font-weight:900;box-shadow:0 8px 30px #0008;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.camera-layer{position:fixed;inset:0;z-index:80;background:#070c1be8;display:flex;align-items:center;justify-content:center;padding:20px}
+.camera-panel{width:100%;max-width:540px;background:#242e4c;border:3px solid #697a99;border-radius:18px;padding:18px;box-shadow:0 15px 45px #000a}
+.camera-panel h3{font-family:"Do Hyeon";font-size:25px;margin:0 0 7px}
+.video-frame{border:5px solid #e7bd6b;border-radius:14px;overflow:hidden;position:relative;background:#0a1020}
+.video-frame video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;max-height:430px}
+.video-frame:after{content:"";position:absolute;left:10%;right:10%;top:35%;height:28%;border:3px dashed #6df9c8;border-radius:15px;pointer-events:none;box-shadow:0 0 0 200px #050a151f}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.metric-num{font-family:"Do Hyeon";font-size:38px;color:var(--yellow)}
+.brand-strip{display:flex;justify-content:center;align-items:center;gap:12px;color:#7d9eba;font-size:11px;letter-spacing:2px;margin-top:23px}
+.bar-svg{max-width:100%;background:#fff;padding:5px}
+@media(max-width:850px){.main-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.screen-inner{min-height:360px}}
+@media(max-width:580px){.layout{padding:12px 12px 40px}.topbar{align-items:flex-start}.mini-logo{font-size:16px}.nav-btn{font-size:12px;padding:8px 9px}.sign{margin-top:7px;padding:29px 10px 26px}.sign h1{font-size:clamp(38px,10vw,53px);line-height:1.15}.sign .spark{display:none}.panel-head{padding:13px 15px}.panel-body,.admin-body{padding:13px}.screen{padding:4px;border-width:5px}.screen-inner{padding:17px 13px}.answers{grid-template-columns:1fr;gap:9px}.answer{min-height:56px}.side-stack{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.list-item{flex-wrap:wrap}.list-item .actions{width:100%;justify-content:flex-start}.roulette-area{grid-template-columns:1fr}.wheel-box{max-width:340px}.scan-input{flex-direction:column}.scan-input .btn{width:100%}.section-tabs{padding:10px}.tab{padding:8px;font-size:11px}.help-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ═══ 1980년대 한국 오락실 - 아이패드 가로화면 ═══ */
+:root {
+ --bg:#e8d6a9;--bg2:#cfa878;--panel:#8a392a;--line:#5d3726;
+ --yellow:#f1c65a;--orange:#e99d47;--pink:#bd4b37;--cyan:#e7b75a;
+ --mint:#b9c68e;--white:#fff2ce;--muted:#76664e;--red:#ba4732;
+ --green:#557a42;--shadow:6px 7px 0 #5f3222;
+}
+html, body {min-height:100%; overscroll-behavior-y:none}
+body {
+ color:#fff0c8;
+ background-color:#eadbb5;
+ background-image:
+ radial-gradient(#c7ad7d 1px, transparent 1px),
+ repeating-linear-gradient(90deg,transparent 0px,transparent 89px,#bfac8655 90px,#bfac8655 91px);
+ background-size:9px 9px,100% 100%;
+}
+body:before {inset:0;opacity:.19;background-image:repeating-linear-gradient(0deg,#89633a2a 0px,#89633a2a 2px,transparent 2px,transparent 18px);background-size:auto;mask-image:none}
+body:after{display:none}
+h1,h2,h3,.panel-title,.display-heading,.answer,.btn{word-break:keep-all}
+.layout{max-width:1550px;padding:14px 18px 30px}
+.topbar{margin-bottom:10px;min-height:37px}
+.mini-logo{color:#543120;font-family:"Do Hyeon","Apple SD Gothic Neo",sans-serif;font-size:20px;text-shadow:1px 1px 0 #f6df9c}
+.mini-logo .coin{background:#dfaa47;border:2px solid #683a23;color:#5b321f;box-shadow:2px 2px 0 #ac7533}
+.navbar{gap:6px}
+.nav-btn{padding:6px 14px;font-size:14px;border:2px solid #603620;border-radius:2px;background:#d9bd88;color:#553420;box-shadow:2px 3px 0 #ac8051}
+.nav-btn:hover,.nav-btn.active{background:#833c2c;border-color:#48281f;color:#fff1c8;transform:none;box-shadow:2px 3px 0 #ac8051}
+.sign{margin:0 0 13px;background:#ae422e; background-image:repeating-linear-gradient(0deg,transparent 0,transparent 8px,#7a322316 8px,#7a322316 9px);border:6px ridge #e9bc63;border-radius:9px;padding:12px 16px 14px;box-shadow:0 7px 0 #71382c,0 12px 0 #d4b47e}
+.sign:before{inset:6px;border:2px solid #f3d27c99;border-radius:2px}
+.sign .eyebrow{font-size:12px;color:#ffdf8c;letter-spacing:4px;margin:10px 0 -2px;font-family:"Do Hyeon"}
+.sign h1{font-size:clamp(35px,4.55vw,69px);line-height:1.05;letter-spacing:.5px;color:#ffeab2;-webkit-text-stroke:1px #6b291e;text-shadow:3px 3px 0 #4f211a,5px 5px 0 #8b5132}
+.sign h1 span{color:#fff3d3}
+.sign .sub{font:clamp(14px,1.5vw,18px) "Do Hyeon",sans-serif;letter-spacing:1px;margin:6px auto 0;color:#f9da88}
+.sign .spark{font-size:25px;filter:none;color:#ebbf60}
+.bulbs{inset:3px 5px auto}
+.bulb{width:8px;height:8px;border:1px solid #8b602e;background:#f8d279;box-shadow:0 0 2px #fbd68b;animation:none}
+.bulb:nth-child(even){background:#a6bd7e;box-shadow:none}
+.pill,.badge{background:#d3b578;color:#563725;border:2px solid #825634;border-radius:3px}
+.kicker{color:#9d3c29;font-size:clamp(12px,1.25vw,17px);letter-spacing:1.5px;font-family:"Do Hyeon"}
+.panel{border:7px ridge #ca8d51;border-radius:6px;background:#893d2e;box-shadow:7px 8px 0 #673824}
+.panel-head{background:#6c3427;border-bottom:4px solid #ca9856;padding:11px 17px}
+.panel-title{font-size:clamp(19px,2vw,26px);font-family:"Do Hyeon";color:#ffe9b0;letter-spacing:1px}
+.panel-body,.admin-body{padding:16px}
+.field label,.field-label{color:#ffedbd}
+.input,.select,.textarea{border:3px solid #8c5e36;border-radius:3px;background:#fff1ca;color:#443027;min-height:48px;padding:10px 12px}
+.input::placeholder,.textarea::placeholder{color:#998769}
+.input:focus,.select:focus,.textarea:focus{border-color:#c56830;box-shadow:0 0 0 3px #edcb83}
+.btn{border:3px solid #4e2b20;border-radius:4px;background:#ceaa6c;color:#3c2e21;box-shadow:0 5px 0 #572e22;min-height:50px;font-size:16px;transition:transform .1s,box-shadow .1s}
+.btn:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 0 #572e22}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #572e22}
+.btn-primary{background:#edb845;color:#382515}
+.btn-pink{background:#b4492e;color:#fff0c8}
+.btn-cyan{background:#a8b477;color:#2d321e}
+.btn-red{background:#ad4835;color:#fff0c8}
+.btn-small{padding:5px 10px;font-size:13px;min-height:36px}
+.btn-ghost{background:#e6cca0;color:#523625;border:2px solid #68432b}
+.notice{background:#e2c68e;border:2px solid #9a6839;border-radius:4px;color:#4c3526;font-size:14px}
+.notice.warn{background:#edd3a7;border-color:#a85b3c;color:#613927}
+.notice.good{background:#b7c898;border-color:#648043;color:#303c25;font-weight:800}
+.notice.good strong{color:#263923}
+.note{color:#75583c;font-size:clamp(12px,1.15vw,15px)}
+.message.error{color:#a53a29}
+.progress{background:#6c3f2d;border-radius:0}
+.progress>div{background:#ebbe60;border-radius:0}
+.section-tabs{background:#693c2c;border-bottom:4px solid #c38e52;gap:6px}
+.tab{border:2px solid #73472f;border-radius:3px;background:#d5af71;color:#493324}
+.tab.active{background:#ffe19c;border-color:#5e3a25;color:#422b1c}
+.admin-box{background:#a85a3c;border:3px solid #d7a768;border-radius:4px}
+.list-item{border:2px solid #b7834d;background:#f1d3a0;color:#432f22;border-radius:3px}
+.list-item h4{color:#432f22}
+.list-item p{color:#745239}
+.list-item .badge{background:#b65c39;color:#fff0c8}
+.empty{border:2px dashed #e2bb7d;color:#fff0ca}
+.prize-thumb{border-radius:2px;border:3px solid #82562d}
+.prize-placeholder{background:repeating-linear-gradient(45deg,#e6b569 0 13px,#f5cf82 13px 26px);color:#83492a}
+.preview-thumb{border-radius:2px;border:4px solid #69472d}
+.data-table th{background:#6e392b;color:#ffdc91}
+.data-table td{border-color:#ab7951;color:#f9e8bd}
+.data-table tbody tr:nth-child(even){background:#9c4a30}
+.data-table{min-width:620px}
+.table-wrap{border:2px solid #c08b57;border-radius:3px}
+.metric-num{color:#f7ce75}
+.body-copy{color:#61472f;font-size:clamp(14px,1.55vw,21px)}
+.footer{color:#795d3b;font-weight:800}
+/* 오락기 캐비닛 - 화면 3단계 공통 */
+.participant-shell {max-width:1470px;margin:0 auto}
+.cabinet-top,.cabinet-bottom{
+ background:repeating-linear-gradient(90deg,#6e3527 0 17px,#81432f 17px 34px);
+ display:flex;justify-content:space-between;align-items:center;
+ border:3px solid #d7ab63;color:#ffe8ae;padding:4px 17px;
+ font:14px "Do Hyeon",sans-serif;letter-spacing:1px;
+}
+.cabinet-top{border-radius:8px 8px 0 0;border-bottom:0}
+.cabinet-bottom{border-top:0;border-radius:0 0 7px 7px;min-height:27px}
+.play-panel {border-width:6px;border-color:#8e5337 #e1b56d #d09d5a #e7c27c;border-style:ridge}
+.play-panel-head{padding:7px 14px;gap:14px;min-height:47px}
+.stage-labels{display:flex;gap:7px}
+.stage-chip{font:clamp(10px,1vw,15px) "Do Hyeon";color:#cfab79;padding:4px 9px;border:1px solid #a56847}
+.stage-chip.current{background:#f3c35c;color:#4a2e20;border:2px solid #f0da9a}
+.stage-chip.done{color:#d7c79e}
+.play-panel-body{padding:8px;background:#693a29}
+.playing .screen{
+ border:9px solid #3e3022;border-radius:16px 16px 28px 28px;padding:5px;
+ background:#a57546;box-shadow:inset 0 0 0 3px #261e1a,0 2px 0 #241e1a;
+}
+.playing .screen-inner{
+ min-height:clamp(410px,calc(100svh - 314px),760px);
+ border:6px solid #7a825e;border-radius:8px 8px 22px 22px;
+ background-color:#d2d4aa;
+ background-image:
+ repeating-linear-gradient(0deg,transparent 0 4px,#546a3812 4px 5px),
+ radial-gradient(ellipse at center,#e0dfb9 0%,#cad09f 100%);
+ color:#343e29;box-shadow:inset 0 0 32px #35412b5e;
+ display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+ padding:clamp(11px,1.6vh,27px) clamp(17px,3vw,52px);
+}
+.playing .screen-inner:before{display:none}
+.playing .screen-inner>*{z-index:1}
+.playing .display-heading{color:#74392b;font-size:clamp(31px,3.75vw,59px);line-height:1.19;margin:10px 0}
+.playing .body-copy{line-height:1.4;margin:5px 0 15px}
+.playing .footer{display:none}
+.scan-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;min-height:0}
+.scan-decor{display:flex;align-items:center;justify-content:center;gap:clamp(35px,7vw,120px);margin:0 0 12px}
+.eightbit{font:clamp(24px,4vw,50px)/.85 monospace;color:#aa7040;white-space:nowrap}
+.pixel-ticket{
+ width:clamp(107px,10vw,157px);height:clamp(92px,9vw,140px);margin:0;
+ background:#efd392;border:5px dashed #b05e39;border-radius:1px;
+ box-shadow:7px 7px 0 #86613f;transform:rotate(-5deg);color:#7e3c28;
+}
+.pixel-ticket .barcode{width:65%;height:35%;background:repeating-linear-gradient(90deg,#543c29 0 2px,transparent 2px 5px,#543c29 5px 8px,transparent 8px 10px)}
+.pixel-ticket strong{font:clamp(17px,2vw,27px) "Do Hyeon"}
+.playing .scan-input{width:min(790px,100%);max-width:790px;gap:14px}
+.playing .scan-input .input{font-size:clamp(17px,1.8vw,26px);min-height:clamp(53px,5.8vh,76px);background:#fff5d5;border:4px solid #916943}
+.playing .scan-input .btn{font-size:clamp(18px,1.8vw,26px);padding:10px 27px;min-height:clamp(53px,5.8vh,76px)}
+.playing .scan-stage .btn-cyan{font-size:clamp(16px,1.45vw,22px);padding:10px 24px}
+.quiz-stage{display:flex;flex-direction:column;justify-content:center;flex:1;max-width:1280px;width:100%;margin:0 auto}
+.quiz-category{text-align:center;color:#884b31;font:clamp(17px,1.7vw,25px) "Do Hyeon";letter-spacing:1px}
+.playing .quiz-q{
+ margin:clamp(9px,1.5vh,24px) auto clamp(12px,2.3vh,32px);
+ font:clamp(29px,3.2vw,51px)/1.3 "Do Hyeon","Apple SD Gothic Neo",sans-serif;
+ max-width:1120px;color:#383a29;min-height:1.2em;
+}
+.playing .answers{margin:0;gap:clamp(8px,1.25vw,17px);width:100%}
+.playing .answer{
+ border:4px solid #75603c;border-radius:3px;color:#3d3429;
+ background:#f3dda7;min-height:clamp(75px,10.5vh,126px);font-size:clamp(19px,2.15vw,30px);
+ padding:10px 20px;box-shadow:3px 4px 0 #8a7350;text-align:left;
+}
+.playing .answer:hover:not(:disabled){background:#ffe9b7;border-color:#974b2f}
+.playing .answer.selected{background:#e8ad62;border-color:#a54829;box-shadow:inset 0 0 0 3px #f4d597,3px 4px 0 #8a7350}
+.playing .answer.wrong{background:#bd8775;border-color:#984c3c;color:#5d3128;opacity:.65;box-shadow:none}
+.playing .answer .number{width:clamp(39px,3.6vw,55px);height:clamp(39px,3.6vw,55px);flex:0 0 auto;border:3px solid #74422d;background:#d8a452;border-radius:50%;color:#633824;font:clamp(21px,2.3vw,31px) "Do Hyeon"}
+.quiz-actions{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:clamp(13px,2.1vh,28px);min-height:53px}
+.quiz-actions>.btn{min-width:220px;min-height:clamp(52px,6vh,70px);font-size:clamp(20px,2vw,28px)}
+.quiz-hint{color:#706045;font-size:clamp(13px,1.3vw,18px);font-weight:800}
+.retry-message{background:#fff1c8;border:3px dashed #9e4b30;color:#9d3a24;padding:7px 17px;text-align:center}
+.retry-message strong{font:clamp(19px,2vw,28px) "Do Hyeon";display:block}
+.retry-message small{font-size:13px}
+.wheel-stage{display:flex;flex-direction:column;justify-content:center;flex:1}
+.wheel-title{text-align:center;margin-bottom:19px}
+.playing .wheel-title .display-heading{font-size:clamp(27px,3.2vw,47px);margin:2px 0 5px}
+.playing .roulette-area{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.85fr);gap:clamp(22px,3vw,60px);padding:0}
+.playing .wheel-box{
+ width:min(100%,calc(100svh - 474px),600px);min-width:0;
+ max-width:600px;margin:auto;filter:drop-shadow(5px 6px 0 #65523b);
+}
+.playing .wheel{border:9px solid #f6d388;background:#e5bd74;box-shadow:0 0 0 5px #7e3d2b,0 0 0 9px #a27047}
+.playing .wheel-box .pointer{border-left:19px solid transparent;border-right:19px solid transparent;border-top:42px solid #8e3529;top:-13px;filter:drop-shadow(1px 3px 0 #543522)}
+.playing .wheel-center{background:#e9c36d;border:7px solid #884132;box-shadow:0 0 0 3px #ffe9ad;color:#7d3c2b;font-size:37px}
+.playing .wheel-readout{text-align:center;max-width:490px;margin:0 auto}
+.playing .wheel-readout .body-copy{font-size:clamp(17px,1.7vw,24px)}
+.ticket-win{border:5px double #a85534;background:#f1dbac;color:#87472d;font:clamp(29px,3.4vw,48px) "Do Hyeon";padding:15px;margin-bottom:15px;transform:rotate(-2deg)}
+.playing .btn-spin{font:clamp(23px,2.7vw,37px) "Do Hyeon";min-height:clamp(73px,9vh,104px);width:min(100%,440px);animation:retroBeat 1.4s infinite}
+@keyframes retroBeat{50%{filter:brightness(1.16)}}
+.playing .prize-img{width:clamp(115px,14vw,222px);border-radius:3px;border:7px ridge #ac713e;box-shadow:5px 6px 0 #917349;background:#f2d7a5}
+.playing .wheel-readout h2{font:clamp(25px,2.7vw,43px) "Do Hyeon";margin:8px 0;color:#8c402a;line-height:1.15}
+.playing .result-glow{text-shadow:2px 2px 0 #f6db95}
+.playing .notice.good{font-size:clamp(12px,1.2vw,17px)}
+.playing .wheel-placeholder{aspect-ratio:1;display:grid;place-items:center;background:#ddc597;border:10px solid #754d32;border-radius:50%;font:60px "Do Hyeon"}
+.camera-layer{background:#2c1b16e8}
+.camera-panel{background:#ead3a2;border:6px ridge #a67440;color:#3f2b1e;border-radius:4px}
+.video-frame{border:7px ridge #a06a3d;border-radius:2px}
+.video-frame:after{border-color:#f1c25b}
+.camera-panel .body-copy{color:#533c2a}
+.camera-panel h3{color:#653724}
+.toast{border:4px double #b27c45;border-radius:3px;background:#fbdf9c;color:#4b2b1d;box-shadow:4px 6px 0 #7e492e;font-size:17px}
+@media (orientation:landscape) and (min-width:950px){
+ .layout.playing{padding:9px 17px 16px}
+ .playing .topbar{margin-bottom:5px}
+ .playing .sign{padding:6px 15px 7px;margin-bottom:9px}
+ .playing .sign .eyebrow{margin:5px 0 0}
+ .playing .sign h1{font-size:clamp(35px,4.3vw,65px)}
+ .playing .sign .sub{margin:0 auto 0}
+ .playing .screen-inner{min-height:clamp(385px,calc(100svh - 367px),760px)}
+}
+@media (max-height:740px) and (orientation:landscape){
+ .playing .sign .sub{display:none}
+ .playing .quiz-q{font-size:clamp(27px,3vw,43px)}
+ .playing .answer{min-height:75px}
+ .playing .screen-inner{min-height:calc(100svh - 367px)}
+ .playing .wheel-box{width:min(100%,calc(100svh - 474px),530px)}
+}
+@media (max-width:930px){
+ .layout{padding:10px 12px 25px}
+ .playing .stage-labels{display:none}
+ .playing .screen-inner{min-height:570px;padding:17px 20px}
+ .playing .wheel-box{width:min(100%,440px)}
+}
+@media (max-width:680px){
+ .sign h1{font-size:34px}
+ .sign .sub{font-size:13px}
+ .playing .screen-inner{min-height:540px;padding:15px}
+ .playing .answers{grid-template-columns:1fr}
+ .playing .answer{min-height:64px;font-size:20px}
+ .playing .quiz-q{font-size:29px}
+ .quiz-actions{flex-direction:column;gap:9px}
+ .playing .roulette-area{grid-template-columns:1fr;gap:10px}
+ .playing .wheel-box{width:min(100%,290px)}
+ .playing .scan-input{flex-direction:column}
+ .playing .scan-input .btn{width:100%}
+ .eightbit{display:none}
+ .panel-head{padding:10px 9px}
+ .cabinet-top,.cabinet-bottom{font-size:11px}
+}
+
+/* 룰렛 결과까지 한 화면에 들어오도록 화면 높이를 보정 */
+.playing .wheel-box{width:min(100%,calc(100svh - 530px),490px);max-width:490px}
+.playing .wheel-title .display-heading{font-size:clamp(26px,2.8vw,42px);margin:1px 0 3px}
+.playing .wheel-stage .wheel-title{margin-bottom:18px}
+.playing .wheel-readout .body-copy{font-size:clamp(14px,1.35vw,19px);line-height:1.35;margin:3px 0 8px}
+.playing .wheel-readout h2{font-size:clamp(23px,2.2vw,33px);margin:4px 0}
+.playing .prize-img{width:clamp(124px,12vw,185px);border-width:5px}
+.playing .notice.good{font-size:clamp(11px,1vw,15px);padding:7px}
+.playing .wheel-stage>.center .btn{min-height:45px;padding:8px 20px}
+@media (orientation:landscape) and (max-height:790px){
+ .playing .wheel-box{width:min(100%,calc(100svh - 523px),450px)}
+ .playing .prize-img{width:118px}
+ .playing .wheel-readout .body-copy{font-size:14px}
+ .playing .wheel-stage .wheel-title{margin-bottom:12px}
+}
+
+/* 아이패드 가로 전체 높이: 제목 간판과 당첨 화면 여백 절약 */
+@media (orientation:landscape) and (min-width:950px){
+ .playing .sign .eyebrow{display:none}
+ .playing .sign{padding:3px 15px 4px}
+ .playing .sign h1{font-size:clamp(35px,4vw,61px);margin:2px 0 0}
+ .playing .sign .sub{font-size:14px;margin:0}
+}
+.playing .prize-img{width:clamp(108px,10.6vw,158px)}
+.playing .wheel-stage .wheel-title{margin-bottom:13px}
+@media(prefers-reduced-motion:reduce){.playing .btn-spin{animation:none}}
+
+
+/* 노트북·프로젝터 전체화면 모드: 기존 레트로 디자인은 유지 */
+.nav-fullscreen{white-space:nowrap;background:#f1cc7e;color:#4d2e1d;border-color:#6c4329}
+.nav-fullscreen.is-on{background:#547944;color:#fff7d7;border-color:#34552d}
+.nav-fullscreen span[aria-hidden="true"]{font-size:20px;line-height:0;vertical-align:-2px}
+html:fullscreen,html:-webkit-full-screen{width:100%;height:100%;overflow:auto;background:#eadbb5}
+html:fullscreen body,html:-webkit-full-screen body{min-height:100%;background-color:#eadbb5}
+html:fullscreen .layout.playing,html:-webkit-full-screen .layout.playing{
+  width:100%;max-width:none;min-height:100dvh;padding:8px clamp(12px,2vw,32px) 12px;
+  display:flex;flex-direction:column;
+}
+html:fullscreen .layout.playing .participant-shell,html:-webkit-full-screen .layout.playing .participant-shell{
+  width:100%;max-width:1700px;flex:1;min-height:0;display:flex;flex-direction:column;
+}
+html:fullscreen .layout.playing .play-panel,html:-webkit-full-screen .layout.playing .play-panel{
+  flex:1;display:flex;flex-direction:column;min-height:0;
+}
+html:fullscreen .layout.playing .play-panel-body,html:-webkit-full-screen .layout.playing .play-panel-body{
+  flex:1;display:flex;flex-direction:column;min-height:0;
+}
+html:fullscreen .layout.playing .screen,html:-webkit-full-screen .layout.playing .screen{
+  flex:1;display:flex;flex-direction:column;min-height:0;
+}
+html:fullscreen .layout.playing .screen-inner,html:-webkit-full-screen .layout.playing .screen-inner{
+  flex:1;min-height:clamp(380px,calc(100dvh - 345px),950px);
+}
+html:fullscreen .layout.playing .sign,html:-webkit-full-screen .layout.playing .sign{margin-bottom:8px}
+html:fullscreen .layout.playing .footer,html:-webkit-full-screen .layout.playing .footer{display:none}
+@media(max-height:730px) and (min-width:950px){
+ html:fullscreen .layout.playing .screen-inner,html:-webkit-full-screen .layout.playing .screen-inner{
+   min-height:355px;padding-top:9px;padding-bottom:9px;
+ }
+ html:fullscreen .layout.playing .sign h1,html:-webkit-full-screen .layout.playing .sign h1{font-size:clamp(32px,3.8vw,54px)}
+ html:fullscreen .layout.playing .answer,html:-webkit-full-screen .layout.playing .answer{min-height:67px}
+}
+@media(max-width:580px){
+ .nav-fullscreen{font-size:12px;padding:7px 9px}
+ .nav-fullscreen span[aria-hidden="true"]{font-size:16px}
+}
+
+@media(min-width:950px) and (max-height:850px) {
+html:fullscreen .layout.playing .sign {height:64px;padding:0px 12px 2px;margin-bottom:5px}
+html:fullscreen .layout.playing .sign h1{font-size:39px;margin:0;line-height:1.25}
+html:fullscreen .layout.playing .sign .sub{display:none}
+html:fullscreen .layout.playing .topbar{margin-bottom:4px;min-height:32px}
+html:fullscreen .layout.playing .screen-inner{min-height:350px;padding:8px 22px}
+html:fullscreen .layout.playing .scan-decor{margin:0 0 5px}
+html:fullscreen .layout.playing .pixel-ticket{width:105px;height:85px}
+html:fullscreen .layout.playing .scan-stage .display-heading{font-size:34px;margin:1px 0}
+html:fullscreen .layout.playing .scan-stage .body-copy{font-size:16px;margin:4px 0 7px}
+html:fullscreen .layout.playing .scan-stage .btn-row{margin-top:6px!important}
+html:fullscreen .layout.playing .scan-stage .note{margin-top:8px!important;font-size:12px}
+}
+
+
+/* 룰렛 가독성 / 당첨 경품 사진 전체 표시 */
+.playing .wheel-box {
+  width:min(100%,clamp(258px,calc(100svh - 475px),440px));
+  max-width:440px;
+}
+.playing .wheel-stage .wheel-title{margin-bottom:7px}
+.playing .wheel-readout .prize-img {
+  display:block;
+  width:clamp(122px, min(16vw,21vh), 190px);
+  height:clamp(122px, min(16vw,21vh), 190px);
+  max-width:100%;
+  aspect-ratio:1;
+  object-fit:contain;
+  object-position:center;
+  box-sizing:border-box;
+  padding:5px;
+  margin:6px auto 8px;
+  background:#fff4d8;
+  border:5px ridge #ac713e;
+}
+.playing .wheel-readout .prize-placeholder {display:grid;place-items:center;}
+.wheel-legend {
+  max-height:94px;
+  overflow-y:auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px 9px;
+  align-items:center;
+  margin:8px 0 0;
+  padding:6px 8px;
+  border:1px solid #ab8051;
+  background:#ead3a6;
+  color:#56341f;
+  font-size:clamp(12px,1.05vw,15px);
+  line-height:1.3;
+  font-weight:900;
+}
+.wheel-legend-title{color:#8e4328;margin-right:4px}
+.wheel-legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.wheel-legend-item b {
+  width:19px;height:19px;flex:0 0 19px;
+  display:grid;place-items:center;
+  color:#3f251a;border:1px solid #644029;
+  font-family:"Do Hyeon",sans-serif;font-size:13px;
+}
+@media (max-height:780px) and (orientation:landscape) {
+  .wheel-legend{max-height:60px;margin-top:4px}
+  .playing .wheel-title{margin-bottom:4px}
+  .playing .wheel-readout .prize-img{
+    width:clamp(112px,min(14vw,19vh),165px);
+    height:clamp(112px,min(14vw,19vh),165px);
+  }
+}
+@media (max-width:680px) {
+ .playing .wheel-box{width:min(100%,290px)}
+ .playing .wheel-readout .prize-img{width:160px;height:160px}
+ .wheel-legend{max-height:110px}
+}
+
+
+/* 낮은 노트북 화면에서도 경품 이름 목록과 룰렛이 한 화면에 들어오도록 정리 */
+@media (orientation:landscape) and (min-width:950px) and (max-height:800px){
+ .layout.playing{padding-bottom:0}
+ .playing .ticket-win{padding:7px 10px;margin-bottom:6px;font-size:clamp(25px,2.7vw,36px)}
+ .playing .btn-spin{min-height:63px;font-size:clamp(22px,2.2vw,30px)}
+ .playing .wheel-readout .note{margin:4px 0;font-size:12px}
+ .playing .wheel-readout .body-copy{margin:3px 0 7px}
+ .wheel-legend{max-height:59px;margin-top:5px;padding:4px 6px}
+}
+
+/* 행사장용 오락실 효과음 상태 표시 */
+.nav-sound{white-space:nowrap;background:#e7c57f;color:#523425;border-color:#765035}
+.nav-sound.is-off{background:#d9c7a9;color:#776a58;border-color:#9e8a67}
+.sound-settings{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sound-slider{accent-color:#a3442c;width:min(320px,100%);height:30px;cursor:pointer}
+.sound-value{font-family:"Do Hyeon",sans-serif;font-size:23px;color:#ffdf97;min-width:58px}
+@media(max-width:720px){.nav-sound{font-size:12px;padding:7px 9px}}
+
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const STORAGE = "social-arcade-v1";
+const PIN_KEY = "social-arcade-pin";
+const palettes = ["#e7b249","#c65f38","#a4af7a","#edce85","#9d4b37","#deb16c","#78978a","#b06f4c","#e3cda1","#747b59"];
+const baseSeeds = [
+["법","우리나라에서 가장 상위에 있는 법은?",["민법","형법","헌법","상법"],2],
+["법","범죄를 저지른 사람에게 국가가 부과하는 처벌은?",["형벌","보상","배상","포상"],0],
+["법","법에 따라 재판을 담당하는 국가기관은?",["국회","행정부","선거관리위원회","법원"],3],
+["법","범죄 혐의가 있는 사람도 유죄 판결이 확정되기 전까지 무죄로 보는 원칙은?",["법치주의","무죄 추정의 원칙","권력 분립","과잉 금지의 원칙"],1],
+["법","개인 간의 재산이나 계약 등에 관한 법은?",["형법","헌법","민법","행정법"],2],
+["정치","민주주의 국가에서 주권은 누구에게 있을까?",["국민","대통령","국회의원","법관"],0],
+["정치","국민이 투표로 대표자를 뽑는 것은?",["청원","재판","집회","선거"],3],
+["정치","우리나라에서 법률을 제정하는 국가기관은?",["정부","국회","법원","헌법재판소"],1],
+["정치","국가 권력을 입법·행정·사법으로 나누는 원리는?",["다수결","직접 민주주의","삼권 분립","지방 자치"],2],
+["정치","우리나라 대통령의 임기는?",["4년","5년","6년","7년"],1],
+["경제","물가가 지속적으로 상승하는 현상은?",["디플레이션","경제성장","경기침체","인플레이션"],3],
+["경제","물건이나 서비스를 구매하여 사용하는 경제활동은?",["소비","생산","투자","저축"],0],
+["경제","다른 나라에 물건을 판매하는 것은?",["수입","소비","수출","유통"],2],
+["경제","어떤 선택을 하면서 포기한 대안 중 가장 가치 있는 것의 가치는?",["매몰비용","기회비용","고정비용","거래비용"],1],
+["경제","일반적으로 상품의 가격이 오르면 수요량은 어떻게 될까? (다른 조건이 같을 때)",["증가한다","변하지 않는다","반드시 0이 된다","감소한다"],3],
+["사회·문화","전체 인구에서 노인 인구의 비율이 높아지는 현상은?",["도시화","산업화","고령화","세계화"],2],
+["사회·문화","개인이 사회의 규범과 가치 등을 배워가는 과정은?",["사회화","정보화","민주화","산업화"],0],
+["사회·문화","서로 다른 문화의 차이를 인정하고 존중하는 태도는?",["자문화 중심주의","문화 사대주의","문화 절대주의","문화 상대주의"],3],
+["사회·문화","사회 구성원이 지위에 따라 기대받는 행동 방식은?",["계층","역할","규범","제도"],1],
+["사회·문화","인터넷과 디지털 기술을 통해 정보의 생산과 활용이 중요해지는 사회 변화는?",["산업화","도시화","정보화","고령화"],2]
+];
+const supplementalSeeds = [
+ [
+  "정치",
+  "지역 주민이 지역의 일을 스스로 결정하고 처리하는 제도는?",
+  [
+   "지방 자치",
+   "삼권 분립",
+   "간접 민주주의",
+   "국민투표"
+  ],
+  0
+ ],
+ [
+  "정치",
+  "국민이 국가 기관에 자신의 의견이나 요구를 공식적으로 전달하는 제도는?",
+  [
+   "탄핵",
+   "청원",
+   "기소",
+   "선거"
+  ],
+  1
+ ],
+ [
+  "법",
+  "모든 사람이 법 앞에서 차별받지 않을 권리는?",
+  [
+   "자유권",
+   "사회권",
+   "평등권",
+   "참정권"
+  ],
+  2
+ ],
+ [
+  "법",
+  "법률이 헌법에 어긋나는지를 심판하는 국가기관은?",
+  [
+   "국회",
+   "대법원",
+   "행정부",
+   "헌법재판소"
+  ],
+  3
+ ],
+ [
+  "경제",
+  "은행에 돈을 맡겼을 때 받을 수 있는 돈의 사용 대가는?",
+  [
+   "이자",
+   "세금",
+   "벌금",
+   "월급"
+  ],
+  0
+ ],
+ [
+  "경제",
+  "수입보다 지출이 많아 돈이 부족한 상태는?",
+  [
+   "흑자",
+   "적자",
+   "저축",
+   "투자"
+  ],
+  1
+ ],
+ [
+  "사회·문화",
+  "국가 간 경제·문화적 교류가 활발해지는 현상은?",
+  [
+   "고령화",
+   "도시화",
+   "세계화",
+   "정보화"
+  ],
+  2
+ ],
+ [
+  "사회·문화",
+  "사람들이 도시로 모여 살면서 도시 인구의 비율이 높아지는 현상은?",
+  [
+   "정보화",
+   "산업화",
+   "민주화",
+   "도시화"
+  ],
+  3
+ ],
+ [
+  "지리",
+  "지도에서 실제 거리를 줄여 나타낸 비율은?",
+  [
+   "축척",
+   "방위",
+   "기호",
+   "등고선"
+  ],
+  0
+ ],
+ [
+  "지리",
+  "지구에서 어떤 장소의 동쪽·서쪽 위치를 나타내는 좌표는?",
+  [
+   "위도",
+   "경도",
+   "고도",
+   "적도"
+  ],
+  1
+ ]
+];
+const easySeeds = [
+ [
+  "지리",
+  "우리나라의 수도는 어디일까요?",
+  [
+   "부산",
+   "서울",
+   "세종",
+   "인천"
+  ],
+  1
+ ],
+ [
+  "지리",
+  "우리나라에서 가장 큰 섬은 어디일까요?",
+  [
+   "울릉도",
+   "강화도",
+   "제주도",
+   "거제도"
+  ],
+  2
+ ],
+ [
+  "지리",
+  "에펠탑으로 유명한 나라는 어디일까요?",
+  [
+   "스페인",
+   "독일",
+   "이탈리아",
+   "프랑스"
+  ],
+  3
+ ],
+ [
+  "지리",
+  "도쿄를 수도로 하는 나라는 어디일까요?",
+  [
+   "일본",
+   "중국",
+   "태국",
+   "베트남"
+  ],
+  0
+ ],
+ [
+  "지리",
+  "우리나라가 속해 있는 대륙은 어디일까요?",
+  [
+   "유럽",
+   "아시아",
+   "아프리카",
+   "오세아니아"
+  ],
+  1
+ ],
+ [
+  "지리",
+  "태평양과 대서양 중 더 넓은 바다는 무엇일까요?",
+  [
+   "대서양",
+   "인도양",
+   "태평양",
+   "북극해"
+  ],
+  2
+ ],
+ [
+  "지리",
+  "지구를 북반구와 남반구로 나누는 가상의 선은 무엇일까요?",
+  [
+   "본초 자오선",
+   "날짜 변경선",
+   "북회귀선",
+   "적도"
+  ],
+  3
+ ],
+ [
+  "지리",
+  "지도에서 북쪽이 위쪽일 때, 동쪽은 오른쪽일까요, 왼쪽일까요?",
+  [
+   "오른쪽",
+   "왼쪽",
+   "위쪽",
+   "아래쪽"
+  ],
+  0
+ ],
+ [
+  "지리",
+  "둥근 지구의 모습을 작게 줄여 만든 모형은 무엇일까요?",
+  [
+   "위성 지도",
+   "지구본",
+   "나침반",
+   "지형도"
+  ],
+  1
+ ],
+ [
+  "정치",
+  "국민이 나라의 주인이 되어 국민의 뜻에 따라 정치를 하는 제도는 무엇일까요?",
+  [
+   "군주제",
+   "전제 정치",
+   "민주주의",
+   "신분제"
+  ],
+  2
+ ],
+ [
+  "법",
+  "한 나라의 가장 기본이 되는 법은 무엇일까요?",
+  [
+   "민법",
+   "형법",
+   "상법",
+   "헌법"
+  ],
+  3
+ ],
+ [
+  "정치",
+  "국민이 투표를 통해 대표를 뽑는 것을 무엇이라고 할까요?",
+  [
+   "선거",
+   "청원",
+   "집회",
+   "토론"
+  ],
+  0
+ ],
+ [
+  "법",
+  "법에 따라 재판을 하는 국가기관은 어디일까요?",
+  [
+   "국회",
+   "법원",
+   "정부",
+   "경찰청"
+  ],
+  1
+ ],
+ [
+  "법",
+  "사람이라면 누구나 태어나면서부터 가지는 기본적인 권리는 무엇일까요?",
+  [
+   "의무",
+   "특권",
+   "인권",
+   "관습"
+  ],
+  2
+ ],
+ [
+  "정치",
+  "여러 의견 중 더 많은 사람이 찬성한 의견으로 결정하는 방법은 무엇일까요?",
+  [
+   "만장일치",
+   "추첨",
+   "지명",
+   "다수결"
+  ],
+  3
+ ],
+ [
+  "경제",
+  "빵집에서 빵을 만들듯이, 물건이나 서비스를 만들어 내는 활동은 무엇일까요?",
+  [
+   "생산",
+   "소비",
+   "저축",
+   "수입"
+  ],
+  0
+ ],
+ [
+  "경제",
+  "필요한 물건이나 서비스를 사서 사용하는 활동은 무엇일까요?",
+  [
+   "생산",
+   "소비",
+   "수출",
+   "투자"
+  ],
+  1
+ ],
+ [
+  "경제",
+  "우리나라의 물건을 다른 나라에 파는 것을 무엇이라고 할까요?",
+  [
+   "수입",
+   "분배",
+   "수출",
+   "저축"
+  ],
+  2
+ ],
+ [
+  "사회·문화",
+  "음식·옷·언어·예절처럼 사람들이 함께 살아가며 만들어 온 생활양식을 무엇이라고 할까요?",
+  [
+   "경제",
+   "정치",
+   "자연환경",
+   "문화"
+  ],
+  3
+ ]
+];
+const allSeeds = [...baseSeeds,...supplementalSeeds,...easySeeds];
+function quizQuestionKey(q){return String(q||'').replace(/\s+/g,'').replace(/[?!？]/g,'')}
+function upgradeQuizPack(data){
+ if(!data||!Array.isArray(data.quizzes)||Number(data.quizPackVersion)>=2)return false;
+ const seen=new Set(data.quizzes.map(q=>quizQuestionKey(q.question)));
+ const append=row=>{const key=quizQuestionKey(row[1]);if(seen.has(key))return false;data.quizzes.push({id:id(),category:row[0],question:row[1],choices:row[2],answer:row[3],active:true});seen.add(key);return true};
+ // 이전 버전의 기본 20문항은 유지합니다. 기존 등록 문제가 30개 미만이라면 차이만 보충합니다.
+ let need=Math.max(0,30-data.quizzes.length);
+ for(const row of supplementalSeeds){if(need<=0)break;if(append(row))need--}
+ // 사용자가 제공한 쉬운 사회 퀴즈 19문항은 기존 문제를 삭제하지 않고 추가합니다.
+ for(const row of easySeeds)append(row);
+ data.quizPackVersion=2;data.version=2;return true;
+}
+function id(){return "id_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,9)}
+function seed(){return {version:2,quizPackVersion:2,barcodes:[],quizzes:allSeeds.map(q=>({id:id(),category:q[0],question:q[1],choices:q[2],answer:q[3],active:true})),prizes:[],draws:[]}}
+function readStore(){try{const s=JSON.parse(localStorage.getItem(STORAGE));if(s&&Array.isArray(s.barcodes)&&Array.isArray(s.quizzes)&&Array.isArray(s.prizes)&&Array.isArray(s.draws))return s;}catch(e){}return seed();}
+let db=readStore();
+let view="play", tab="overview", authorized=false, pinMode="login", editQuiz=null, editPrize=null, draftImage="", selectedAnswer=null, currentQuiz=null, currentBarcode=null, lastQuizId=null, playStage="scan", playError="", drawPrize=null, wheelBusy=false, wheelAngle=0, currentDrawId=null, scanControls=null, cameraStream=null, scanning=false, scanTick=0, scanDetector=null, toastTimer=null, wrongAnswers=[], gameSessionKey="social-arcade-game-v2";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(n)=>Number(n||0).toLocaleString("ko-KR");
+const dateStr=(v)=>new Date(v).toLocaleString("ko-KR");
+function toast(msg){let el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200)}
+
+/* === 1980~90년대 오락실 효과음: 외부 파일 없이 Web Audio API로 생성 === */
+const SOUND_KEY="social-arcade-sound-v1";
+let soundEnabled=true, soundVolume=55, arcadeAudio=null, wheelSoundTimer=null;
+try {
+ const pref=JSON.parse(localStorage.getItem(SOUND_KEY)||"null");
+ if(pref&&typeof pref.enabled==="boolean")soundEnabled=pref.enabled;
+ if(pref&&Number.isFinite(Number(pref.volume)))soundVolume=Math.max(0,Math.min(100,Number(pref.volume)));
+}catch(e){}
+function saveSoundPreference(){
+ try{localStorage.setItem(SOUND_KEY,JSON.stringify({enabled:soundEnabled,volume:soundVolume}))}catch(e){}
+}
+function audioContext(){
+ if(!soundEnabled||soundVolume<=0)return null;
+ try{
+  if(!arcadeAudio){
+   const AudioCtor=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtor)return null;
+   arcadeAudio=new AudioCtor();
+  }
+  if(arcadeAudio.state==="suspended")arcadeAudio.resume().catch(()=>{});
+  return arcadeAudio;
+ }catch(e){return null}
+}
+function audioNote(frequency,duration=0.09,type="square",delay=0,level=0.26,endFrequency=null){
+ const ctx=audioContext();if(!ctx)return;
+ try{
+  const now=ctx.currentTime+Math.max(0,delay),osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(Math.max(40,frequency),now);
+  if(endFrequency)osc.frequency.exponentialRampToValueAtTime(Math.max(40,endFrequency),now+duration*.9);
+  const amp=Math.max(.0001,Math.min(.25,(soundVolume/100)*level));
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(amp,now+Math.min(.015,duration*.2));
+  gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+duration+.015);
+ }catch(e){}
+}
+function playFx(kind){
+ if(!soundEnabled||!soundVolume)return;
+ switch(kind){
+  case "click":audioNote(520,.045,"square",0,.09,390);break;
+  case "select":audioNote(740,.058,"square",0,.17,880);break;
+  case "scan":
+   audioNote(440,.075,"square",0,.17);
+   audioNote(660,.08,"square",.095,.18);
+   audioNote(880,.14,"triangle",.195,.22);break;
+  case "correct":
+   [523,659,784,1047].forEach((f,i)=>audioNote(f,i===3?.25:.11,"square",i*.105,.24));break;
+  case "wrong":
+   audioNote(330,.19,"square",0,.19,225);
+   audioNote(190,.23,"triangle",.19,.20,145);break;
+  case "spin":
+   audioNote(392,.09,"square",0,.16);
+   audioNote(523,.1,"square",.1,.17);break;
+  case "tick":audioNote(700,.035,"square",0,.08,460);break;
+  case "win":
+   [523,659,784,1047,784,1047,1319].forEach((f,i)=>audioNote(f,i===6?.44:.13,i===6?"triangle":"square",i*.135,.21));break;
+ }
+}
+function stopWheelSound(){if(wheelSoundTimer!==null){clearTimeout(wheelSoundTimer);wheelSoundTimer=null}}
+function startWheelSound(duration=5350){
+ stopWheelSound();
+ if(!soundEnabled||!soundVolume)return;
+ const started=performance.now();
+ const tick=()=>{
+  if(!wheelBusy||!soundEnabled||document.hidden){stopWheelSound();return}
+  const progress=(performance.now()-started)/duration;
+  if(progress>=.97){stopWheelSound();return}
+  playFx("tick");
+  // 처음에는 빠르게, 마지막에는 서서히 느려지는 클래식 룰렛 클릭음
+  wheelSoundTimer=setTimeout(tick,Math.round(75+280*Math.pow(progress,2.2)));
+ };
+ wheelSoundTimer=setTimeout(tick,110);
+}
+function updateSoundButton(){
+ document.querySelectorAll('[data-action="toggle-sound"]').forEach(b=>{
+  const inNav=b.classList.contains("nav-sound");
+  b.textContent=inNav?(soundEnabled?"♫ 소리 켜짐":"♩ 소리 꺼짐"):(soundEnabled?"♫ 효과음 끄기":"♩ 효과음 켜기");
+  b.classList.toggle("is-off",!soundEnabled);
+  b.setAttribute("aria-pressed",String(soundEnabled));
+  b.setAttribute("aria-label",soundEnabled?"효과음 끄기":"효과음 켜기");
+  b.title=soundEnabled?"효과음 끄기":"효과음 켜기";
+ });
+}
+function toggleSound(){
+ soundEnabled=!soundEnabled;saveSoundPreference();
+ if(!soundEnabled)stopWheelSound();
+ updateSoundButton();
+ if(soundEnabled){playFx("correct");if(wheelBusy)startWheelSound(1800)}
+ toast(soundEnabled?"오락실 효과음을 켰습니다.":"오락실 효과음을 껐습니다.");
+}
+
+function save(){
+ db.updatedAt=Date.now();
+ try{
+  localStorage.setItem(STORAGE,JSON.stringify(db));
+  mirrorBackup(db);
+  return true;
+ }catch(e){toast("자동 저장이 실패했습니다. 브라우저 저장공간을 확인하고 백업해 주세요.");return false}
+}
+function openMirror(){
+ return new Promise((res,rej)=>{
+  if(!("indexedDB" in window)){res(null);return}
+  const req=indexedDB.open("social-arcade-storage",1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("backup"))req.result.createObjectStore("backup")};
+  req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);
+ });
+}
+async function mirrorBackup(data){
+ try{const d=await openMirror();if(!d)return;
+  const tx=d.transaction("backup","readwrite");tx.objectStore("backup").put(JSON.parse(JSON.stringify(data)),"latest");
+  tx.oncomplete=()=>d.close();tx.onerror=()=>d.close();
+ }catch(e){}
+}
+async function restoreMirror(){
+ try{
+  const current=localStorage.getItem(STORAGE);
+  if(current)return;
+  const d=await openMirror();if(!d)return;
+  const result=await new Promise((res,rej)=>{const tx=d.transaction("backup","readonly");const req=tx.objectStore("backup").get("latest");req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)});
+  d.close();
+  if(result&&Array.isArray(result.barcodes)&&Array.isArray(result.quizzes)&&Array.isArray(result.prizes)&&Array.isArray(result.draws)){
+    db=sanitizeBackup(result);localStorage.setItem(STORAGE,JSON.stringify(db));
+  }
+ }catch(e){}
+}
+function persistGame(){
+ try{
+  if(!currentBarcode||playStage==="scan"){localStorage.removeItem(gameSessionKey);return}
+  localStorage.setItem(gameSessionKey,JSON.stringify({
+   playStage:wheelBusy?"wheel":playStage,barcode:currentBarcode,quiz:currentQuiz,
+   selectedAnswer,wrongAnswers,drawPrize,drawId:currentDrawId,at:Date.now(),
+   wheelItems:window.wheelItems?.map(p=>({id:p.id,name:p.name,quantity:p.quantity}))||null
+  }));
+ }catch(e){}
+}
+function restoreGame(){
+ try{
+  const g=JSON.parse(localStorage.getItem(gameSessionKey)||"null");
+  if(!g||!g.barcode||!g.playStage)return;
+  const b=db.barcodes.find(x=>x.code===g.barcode);
+  if(!b)return;
+  if(g.playStage==="wheel"){
+    // 같은 바코드로 여러 번 참여한 경우에도 마지막 결과를 정확하게 복원한다.
+    const draw=db.draws.find(x=>x.id===g.drawId)||[...db.draws].reverse().find(x=>x.code===g.barcode);
+    if(!draw)return;
+    const p=db.prizes.find(x=>x.id===draw.prizeId);
+    drawPrize=g.drawPrize||{id:draw.prizeId,name:draw.prizeName,image:p?.image||""};
+    currentDrawId=draw.id;
+    playStage="wheel";wheelBusy=false;window.wheelItems=g.wheelItems||stock();currentBarcode=g.barcode;return;
+  }
+  if(!stock().length||!db.quizzes.some(q=>q.active))return;
+  if(["quiz","wheelReady"].includes(g.playStage)){
+    currentBarcode=g.barcode;playStage=g.playStage;currentQuiz=g.quiz||null;
+    if(g.playStage==="quiz"&&!currentQuiz){playStage="scan";return}
+    selectedAnswer=g.selectedAnswer??null;wrongAnswers=Array.isArray(g.wrongAnswers)?g.wrongAnswers:[];return;
+  }
+ }catch(e){}
+}
+function stock(){return db.prizes.filter(p=>Number(p.quantity)>0)}
+function effective(p){return Math.max(0,Number(p.quantity)||0)}
+function totalWeight(){return stock().reduce((s,p)=>s+effective(p),0)}
+function rate(p){const t=totalWeight();return t?(effective(p)/t*100):0}
+function cryptorandom(){const a=new Uint32Array(1);if(globalThis.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);return a[0]/4294967296}return Math.random()}
+function sampleWeighted(items){let r=cryptorandom()*items.reduce((s,p)=>s+effective(p),0);for(const p of items){r-=effective(p);if(r<0)return p}return items[items.length-1]}
+function pick(arr){return arr[Math.floor(cryptorandom()*arr.length)]}
+function shuffle(arr){const x=[...arr];for(let i=x.length-1;i>0;i--){let j=Math.floor(cryptorandom()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function setView(next){
+ stopScanner();if(wheelBusy)return;
+ if(next==="admin"){
+   view="admin";if(!authorized)pinMode=localStorage.getItem(PIN_KEY)?"login":"setup";
+ }else{
+   view="play";authorized=false;
+   if(!currentBarcode)restoreGame();
+ }
+ render();
+}
+function pinHash(s){let h=2166136261;for(let c of "social-arcade-pin:"+s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return String(h>>>0)}
+// 운영 중 전체화면: 브라우저 탭/주소창을 숨기고 현재 화면을 계속 보여 줍니다.
+function fullscreenActive(){
+ return !!(document.fullscreenElement||document.webkitFullscreenElement);
+}
+function updateFullscreenButton(){
+ const button=document.querySelector('[data-action="toggle-fullscreen"]');
+ if(!button)return;
+ const active=fullscreenActive();
+ const label=button.querySelector(".fs-label");
+ if(label)label.textContent=active?"전체화면 종료":"전체화면";
+ button.setAttribute("aria-label",active?"전체화면 종료":"전체화면으로 보기");
+ button.setAttribute("aria-pressed",String(active));
+ button.title=active?"전체화면 종료 (ESC 키)":"전체화면 켜기";
+ button.classList.toggle("is-on",active);
+}
+function toggleFullscreen(){
+ if(fullscreenActive()){
+  const exit=document.exitFullscreen||document.webkitExitFullscreen;
+  if(!exit){toast("전체화면 종료는 ESC 키를 눌러 주세요.");return}
+  try{
+   const result=exit.call(document);
+   if(result&&typeof result.catch==="function")result.catch(()=>toast("ESC 키를 눌러 전체화면을 종료해 주세요."));
+  }catch(err){toast("ESC 키를 눌러 전체화면을 종료해 주세요.")}
+  return;
+ }
+ const enter=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
+ if(!enter){toast("브라우저가 전체화면 버튼을 지원하지 않습니다. 노트북의 F11 키를 사용해 주세요.");return}
+ try{
+  const result=enter.call(document.documentElement);
+  if(result&&typeof result.catch==="function"){
+   result.catch(()=>toast("전체화면 전환이 차단되었습니다. Chrome·Edge에서 F11 키를 사용해 주세요."));
+  }
+ }catch(err){toast("전체화면 전환이 차단되었습니다. Chrome·Edge에서 F11 키를 사용해 주세요.")}
+}
+function syncFullscreenUI(){
+ updateFullscreenButton();
+ // 전체화면 버튼을 눌러도 바코드 스캐너가 바로 다음 코드를 읽을 수 있도록 복귀.
+ if(view==="play"&&playStage==="scan"&&!scanning){
+  requestAnimationFrame(()=>{
+   const input=document.getElementById("play-code");
+   if(input){try{input.focus({preventScroll:true})}catch(e){input.focus()}}
+  });
+ }
+}
+document.addEventListener("fullscreenchange",syncFullscreenUI);
+document.addEventListener("webkitfullscreenchange",syncFullscreenUI);
+function render(){
+ const play=view==="play";
+ $("#app").innerHTML=`
+ <div class="layout ${play?"playing":"managing"}">
+ <div class="topbar">
+   <div class="mini-logo"><span class="coin">S</span> SOCIAL ARCADE <span style="color:#b04730">★</span></div>
+   <nav class="navbar" aria-label="화면 및 관리 메뉴">
+     <button class="nav-btn ${play?'active':''}" data-action="go-play">게임 참여</button>
+     <button class="nav-btn ${!play?'active':''}" data-action="go-admin">운영자 관리</button>
+     <button class="nav-btn nav-sound ${soundEnabled?"":"is-off"}" type="button" data-action="toggle-sound" aria-pressed="${soundEnabled}" aria-label="${soundEnabled?"효과음 끄기":"효과음 켜기"}" title="${soundEnabled?"효과음 끄기":"효과음 켜기"}">${soundEnabled?"♫ 소리 켜짐":"♩ 소리 꺼짐"}</button>
+     <button class="nav-btn nav-fullscreen" type="button" data-action="toggle-fullscreen" aria-label="전체화면으로 보기" aria-pressed="false" title="전체화면 켜기">
+       <span aria-hidden="true">⛶</span> <span class="fs-label">전체화면</span>
+     </button>
+   </nav>
+ </div>
+ <div class="sign" aria-label="모여봐요 사회과 오락실">
+   <div class="bulbs">${Array.from({length:24},(_,i)=>'<span class="bulb"></span>').join("")}</div>
+   <span class="spark a">✦</span><span class="spark b">✦</span>
+   <div class="eyebrow">★ 추억의 퀴즈 게임장 ★　1 PLAYER</div>
+   <h1>모여봐요! <span>사회과 오락실!</span></h1>
+   <div class="sub">동전 없이 즐기는 사회 상식 대모험</div>
+ </div>
+ ${play?renderPlay():renderAdmin()}
+ <div class="footer">ⓒ 사회과 오락실 · 추억의 게임장 · 행사 운영용</div>
+ </div>`;
+ updateFullscreenButton();
+ if(play&&playStage==="scan"){
+   // 바코드 리더기가 터치 없이 곧바로 번호를 입력할 수 있게 포커스를 맞춘다.
+   requestAnimationFrame(()=>{
+     if(view==="play"&&playStage==="scan"&&!scanning){
+       const input=$("#play-code");
+       if(input&&document.activeElement!==input){
+         try{input.focus({preventScroll:true})}catch(e){input.focus()}
+       }
+     }
+   });
+ }
+}
+function renderPlay(){
+ const step=playStage==="scan"?0:playStage==="quiz"?1:2;
+ const tags=["01 바코드 입장","02 사회 상식 퀴즈","03 복불복 경품 룰렛"];
+ return `<main class="participant-shell">
+ <div class="cabinet-top"><span>◉　1 PLAYER</span><span>사회과 오락실 · 도전! 상식왕</span><span>★　FREE PLAY</span></div>
+ <section class="panel play-panel">
+  <div class="panel-head play-panel-head">
+    <h2 class="panel-title">★ ${tags[step]} ★</h2>
+    <div class="stage-labels">${tags.map((a,i)=>`<span class="stage-chip ${i===step?"current":i<step?"done":""}">${a}</span>`).join("")}</div>
+  </div>
+  <div class="panel-body play-panel-body">
+    <div class="screen stage-${playStage}"><div class="screen-inner">
+      ${playStage==="scan"?scanContent():playStage==="quiz"?quizContent():wheelContent()}
+    </div></div>
+  </div>
+ </section>
+ <div class="cabinet-bottom"><span>● START</span><span>바코드를 찍고 도전하세요!</span><span>● SELECT</span></div>
+ </main>`;
+}
+function scanContent(){
+ return `<div class="scan-stage">
+  <div class="scan-decor"><span class="eightbit">▟▙<br>▜▛</span><div class="pixel-ticket"><strong>행운 복권</strong><div class="barcode"></div><strong>LUCKY!</strong></div><span class="eightbit">▟▙<br>▜▛</span></div>
+  <div class="kicker">1단계 · 바코드 인식</div>
+  <h2 class="display-heading">행운의 복권을 찾으셨나요?</h2>
+  <p class="body-copy">바코드를 인식하면 사회 상식 퀴즈가 시작됩니다!</p>
+  <form data-form="scan" class="scan-input">
+   <input id="play-code" name="code" class="input" autocomplete="off" placeholder="바코드 번호를 입력해주세요." aria-label="바코드 번호" autocapitalize="characters" spellcheck="false" required>
+   <button class="btn btn-primary" type="submit">게임 시작!</button>
+  </form>
+  <div class="btn-row" style="justify-content:center;margin-top:16px"><button class="btn btn-cyan" data-action="scan-camera">▣ 바코드 카메라 인식</button></div>
+  ${playError?`<div class="message error center" role="alert">${esc(playError)}</div>`:""}
+  <p class="note" style="margin:18px 0 0">바코드 리더기를 바로 스캔하세요. 입력칸을 누를 필요 없이 자동으로 퀴즈가 시작됩니다.<br>직접 입력도 가능하며, 같은 번호로 여러 번 참여할 수 있습니다.</p>
+ </div>`;
+}
+function quizContent(){
+ if(!currentQuiz)return "";
+ return `<div class="quiz-stage">
+   <div class="quiz-category">★ 도전! 사회 상식왕 ★　${esc(currentQuiz.category)} 영역</div>
+   <h2 class="quiz-q">${esc(currentQuiz.question)}</h2>
+   <div class="answers">${currentQuiz.options.map((o,i)=>`
+     <button class="answer ${selectedAnswer===i?"selected":""} ${wrongAnswers.includes(i)?"wrong":""}"
+        data-action="answer" data-index="${i}" ${wrongAnswers.includes(i)?"disabled":""}>
+        <span class="number">${["①","②","③","④"][i]}</span><span>${esc(o.text)}</span>
+     </button>`).join("")}</div>
+   <div class="quiz-actions">
+     <button class="btn btn-primary" data-action="check-answer" ${selectedAnswer===null?"disabled":""}>정답 확인하기!</button>
+     ${playError?`<div class="retry-message" role="alert"><strong>다시 한번 생각해 보세요! 화이팅!</strong><small>틀려도 괜찮아요. 맞힐 때까지 도전할 수 있어요!</small></div>`:'<p class="quiz-hint">정답을 고르고 확인 버튼을 눌러 주세요.</p>'}
+   </div>
+ </div>`;
+}
+function wheelData(items){let cum=0,total=items.reduce((s,p)=>s+effective(p),0);return items.map((p,i)=>{let start=cum/total*360, arc=effective(p)/total*360;cum+=effective(p);return {p,start,arc,index:i}})}
+function wedge(start,end,color){if(end-start>=359.999)return `<circle cx="150" cy="150" r="145" fill="${color}"/>`;
+ const a=(d)=>{let t=(d-90)*Math.PI/180;return [150+145*Math.cos(t),150+145*Math.sin(t)]};
+ let p0=a(start),p1=a(end);
+ return `<path d="M150 150 L${p0[0].toFixed(3)} ${p0[1].toFixed(3)} A145 145 0 ${end-start>180?1:0} 1 ${p1[0].toFixed(3)} ${p1[1].toFixed(3)} Z" fill="${color}" stroke="#1b2440" stroke-width="1.3"/>`}
+// 영역의 면적(= 재고 확률)을 그대로 유지하면서 각 칸의 이름을 가독성 있게 표시
+function wheelChars(name){
+ return Array.from(String(name||"").trim()).map(c=>({char:c,units: c===" "?0.42 : /[ -~]/.test(c)?0.63:1}));
+}
+function wheelWrapLabel(name,maxUnits,maxLines){
+ const chars=wheelChars(name),rows=[];let row=[],used=0;
+ for(const it of chars){
+   if(used+it.units>maxUnits && row.length){
+     rows.push(row.map(v=>v.char).join("").trim());
+     row=[];used=0;
+   }
+   // 너무 긴 이름은 칸 안에 우겨 넣지 않고 번호+범례로 안내합니다.
+   if(it.units>maxUnits) return null;
+   row.push(it);used+=it.units;
+ }
+ if(row.length)rows.push(row.map(v=>v.char).join("").trim());
+ return rows.length<=maxLines ? rows.filter(Boolean):null;
+}
+function wheelLabelPlan(w,index){
+ const name=String(w.p.name||"").trim();
+ // 작은 확률의 칸에는 이름 대신 번호를, 그 아래에는 전체 이름을 별도 표시
+ if(!name || w.arc<13.5)return {number:true,lines:[String(index+1)],font:17};
+ const angle=Math.min(w.arc,155),chord=2*81*Math.sin(angle*Math.PI/360)-11;
+ for(const font of [23,22,21,20,19,18,17,16,15,14,13]){
+   const maxUnits=chord/(font*.96);
+   if(maxUnits<1.02)continue;
+   const lines=wheelWrapLabel(name,maxUnits,3);
+   if(!lines)continue;
+   if(lines.length*font*1.12>60)continue;
+   return {number:false,lines,font};
+ }
+ return {number:true,lines:[String(index+1)],font:17};
+}
+function svgWheel(items){
+ const data=wheelData(items);
+ return `<svg class="wheel" id="wheel" viewBox="0 0 300 300" role="img" aria-label="상품 당첨 룰렛" style="transform:rotate(${wheelAngle}deg)">
+   <defs>${data.map((w,i)=>`<clipPath id="wheel-clip-${i}">${w.arc>=359.999?'<circle cx="150" cy="150" r="144"/>':wedge(w.start,w.start+w.arc,"white").replace(/ fill="[^"]+"/,' fill="white"')}</clipPath>`).join("")}</defs>
+   ${data.map((w,i)=>wedge(w.start,w.start+w.arc,palettes[i%palettes.length])).join("")}
+   ${data.map((w,i)=>{
+     const mid=(w.start+w.arc/2)%360,theta=(mid-90)*Math.PI/180;
+     const radius=103;
+     const x=150+radius*Math.cos(theta),y=150+radius*Math.sin(theta);
+     const plan=wheelLabelPlan(w,i);
+     const angle=mid>90&&mid<270?mid-180:mid;
+     const spacing=plan.font*1.11, first=-(plan.lines.length-1)*spacing/2;
+     return `<g clip-path="url(#wheel-clip-${i})"><g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(2)})">
+       ${plan.lines.map((line,k)=>`<text x="0" y="${(first+k*spacing).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#40281d" stroke="#fff2c6" stroke-width="${plan.number?2.5:3}" stroke-linejoin="round" paint-order="stroke" font-size="${plan.font}" font-family="'Do Hyeon','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="900">${esc(line)}</text>`).join("")}
+     </g></g>`;
+   }).join("")}
+ </svg>`;
+}
+function wheelLegend(items){
+ if(!items.length)return "";
+ return `<div class="wheel-legend" aria-label="룰렛에 등록된 상품 이름"><span class="wheel-legend-title">경품 목록</span>${items.map((p,i)=>`<span class="wheel-legend-item"><b style="background:${palettes[i%palettes.length]}">${i+1}</b>${esc(p.name)}</span>`).join("")}</div>`;
+}
+function wheelContent(){
+ const ready=playStage==="wheelReady";
+ const items=window.wheelItems||stock();
+ return `<div class="wheel-stage">
+ <div class="wheel-title"><span class="kicker">★ 마지막 단계 · 행운을 잡아라! ★</span>
+ <h2 class="display-heading">${ready?"정답입니다! 룰렛을 돌려 주세요!":wheelBusy?"돌아간다! 돌아간다!":"와! 경품 당첨!"}</h2></div>
+ <div class="roulette-area">
+  <div class="wheel-box"><span class="pointer"></span>${items.length?svgWheel(items):'<div class="wheel-placeholder">★</div>'}<div class="wheel-center">★</div><div id="confetti" class="confetti"></div></div>
+  <div class="wheel-readout" id="prize-result">
+   ${ready?`<div class="ticket-win">퀴즈 통과!</div>
+    <p class="body-copy">어떤 선물이 나올까요?<br>행운의 룰렛을 직접 돌려 보세요!</p>
+    <button class="btn btn-pink btn-spin" data-action="spin">★ 룰렛 돌리기 ★</button>
+    <p class="note">경품 당첨 확률은 남은 재고 수량에 비례합니다.</p>
+    ${wheelLegend(items)}`:
+     wheelBusy?`<div class="ticket-win">BONUS GAME</div><p class="body-copy">두근두근...<br>행운의 룰렛이 돌아갑니다!</p><h2>빙글빙글!</h2>`:
+     drawPrize?renderPrizeResult(drawPrize):'<p class="body-copy">경품 결과를 확인해 주세요.</p>'}
+  </div>
+ </div>
+ ${(!wheelBusy&&!ready)?'<div class="center" style="margin:6px 0"><button class="btn btn-primary" data-action="play-again">다음 참가자 시작하기 →</button></div>':""}
+ </div>`;
+}
+function renderPrizeResult(p){
+ return `<div class="kicker">★ CONGRATULATIONS! ★</div>
+  ${p.image?`<img class="prize-img" src="${p.image}" alt="${esc(p.name)}">`:`<div class="prize-img prize-placeholder">선물!</div>`}
+  <h2 class="result-glow">${esc(p.name)}</h2>
+  <p class="body-copy">축하합니다! 운영자에게 당첨 화면을 보여주고 선물을 받아 가세요.</p>
+  <div class="notice good">바코드 번호: ${esc(currentBarcode||"")} · 당첨 완료</div>`;
+}
+function renderAdmin(){if(!authorized)return renderPin();
+const tabs=[["overview","대시보드"],["barcodes","바코드 등록"],["quizzes","퀴즈 등록"],["prizes","상품 등록"],["history","당첨 내역"],["settings","설정·백업"]];
+return `<section class="panel">
+<div class="panel-head"><h2 class="panel-title">★ OPERATOR CONTROL ROOM</h2><button class="btn btn-small btn-ghost" data-action="lock">관리자 잠금</button></div>
+<div class="section-tabs">${tabs.map(t=>`<button class="tab ${tab===t[0]?"active":""}" data-action="tab" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>
+<div class="admin-body">${tab==="overview"?overviewContent():tab==="barcodes"?barcodesContent():tab==="quizzes"?quizzesContent():tab==="prizes"?prizesContent():tab==="history"?historyContent():settingsContent()}</div>
+</section>`}
+function renderPin(){const setting=pinMode==="setup";return `<section class="panel lock-card"><div class="panel-head"><h2 class="panel-title">관리자 ${setting?"최초 설정":"입장"}</h2><span class="pill">ADMIN ONLY</span></div><div class="panel-body">
+ <div class="center" style="font-size:50px">▣</div><h2 class="display-heading center">${setting?"운영자 PIN 만들기":"운영자 인증"}</h2>
+ <p class="body-copy center">${setting?"행사 운영 정보를 보호할 숫자 4~8자리 PIN을 정해 주세요.":"등록과 경품 관리는 운영자만 이용할 수 있어요."}</p>
+ <form data-form="pin"><div class="form-grid"><div class="field full"><label for="pin">PIN 번호 (숫자 4~8자리)</label><input class="input" name="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" required></div>
+ ${setting?`<div class="field full"><label for="pin2">PIN 확인</label><input class="input" name="pin2" id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" required></div>`:""}</div>
+ <div class="form-actions"><button class="btn btn-primary grow" type="submit">${setting?"PIN 설정 후 관리 시작":"관리자 입장"}</button><button class="btn btn-ghost" type="button" data-action="go-play">참여 화면</button></div></form>
+ <p class="note" style="margin-top:15px">이 PIN은 같은 브라우저에서 관리 화면의 실수로 인한 접근을 줄이기 위한 장치입니다. 서버 보안 기능은 아닙니다.</p>
+ </div></section>`}
+function overviewContent(){const total=db.barcodes.length, prizesLeft=db.prizes.reduce((s,p)=>s+p.quantity,0),q=db.quizzes.filter(q=>q.active).length;
+return `<div class="kicker">EVENT OVERVIEW</div><h2 class="display-heading">오늘의 운영 현황</h2>
+<div class="help-grid" style="margin-bottom:21px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+${[["등록된 바코드",total],["활성 퀴즈",q],["남은 경품",prizesLeft],["누적 당첨",db.draws.length]].map(([a,b])=>`<div class="admin-box" style="margin:0"><div class="metric-num">${money(b)}</div><div class="muted" style="font-weight:900">${a}</div></div>`).join("")}</div>
+<div class="admin-box"><h3>행사 준비 순서</h3><div class="help-grid"><div><p><b style="color:var(--cyan)">01 · 바코드 등록</b></p><p class="body-copy">복권에 넣을 번호를 직접 추가하거나 여러 장을 자동으로 만들고 인쇄합니다.</p><button class="btn btn-small btn-ghost" data-action="tab" data-tab="barcodes">바코드 관리 →</button></div>
+<div><p><b style="color:var(--cyan)">02 · 퀴즈 등록</b></p><p class="body-copy">기본 사회 퀴즈 30문항과 쉬운 사회 퀴즈 19문항, 총 49문항이 준비되어 있습니다. 모든 문제는 4지선다형이며 추가·수정할 수 있어요.</p><button class="btn btn-small btn-ghost" data-action="tab" data-tab="quizzes">퀴즈 관리 →</button></div>
+<div><p><b style="color:var(--cyan)">03 · 상품 등록</b></p><p class="body-copy">상품 이름·사진·수량을 등록하면 남은 재고 수량에 비례하여 당첨 확률이 자동 계산됩니다.</p><button class="btn btn-small btn-ghost" data-action="tab" data-tab="prizes">경품 관리 →</button></div>
+<div><p><b style="color:var(--cyan)">04 · 참여 시작</b></p><p class="body-copy">바코드를 스캔해 퀴즈를 맞히고 경품을 뽑습니다. 같은 번호로 다시 참여할 수 있습니다.</p><button class="btn btn-small btn-ghost" data-action="go-play">참가자 화면 →</button></div></div></div>
+<div class="notice warn"><strong>자동 저장 안내</strong><br>바코드·퀴즈·상품·사진·경품 수량·당첨 내역은 등록·변경할 때마다 자동 저장되어, 종료 후에도 <strong>같은 기기의 같은 브라우저에서</strong> 다시 사용할 수 있습니다. 행사 전후에 설정·백업 메뉴의 JSON 백업도 저장해 주세요. 브라우저 데이터 삭제나 사파리 저장 공간 정책에 따라 사라질 수 있습니다.<br><br><strong>다중 기기 주의:</strong> 이 버전의 데이터는 <strong>현재 브라우저에만</strong> 보관됩니다. 같은 기기·브라우저로 운영하세요. 여러 스마트폰에서 실시간으로 공동 운영하려면 서버 데이터베이스 연동이 추가로 필요합니다.</div>`}
+function barcodesContent(){
+ return `<div class="kicker">TICKET STATION</div><h2 class="display-heading">바코드 등록 / 발행 / 인쇄</h2>
+ <div class="admin-box"><h3>바코드 번호 직접 등록</h3>
+ <form data-form="barcode"><div class="form-grid">
+ <div class="field"><label>바코드 번호 (영문·숫자·하이픈)</label><input class="input" name="code" placeholder="SC-123456" maxlength="24" pattern="[A-Za-z0-9-]{4,24}" required></div>
+ <div class="field" style="justify-content:flex-end"><button class="btn btn-primary" type="submit">+ 바코드 추가</button></div>
+ </div></form><p class="note">등록한 번호는 몇 번이든 다시 스캔하여 참여할 수 있습니다. 새 인쇄물은 더 선명한 CODE 128을 사용합니다. 기존 CODE 39 바코드도 계속 사용할 수 있습니다.</p></div>
+ <div class="admin-box"><h3>스캐너 영문 입력 점검</h3>
+ <p class="body-copy">스캐너가 잘 읽히지 않으면 아래 칸을 터치한 뒤 <b>SC-123456</b> 같은 영문 바코드를 스캔해 보세요. 한글 자판으로 바뀐 입력도 복원 가능한 경우 자동 보정값을 보여줍니다.</p>
+ <div class="form-grid"><div class="field"><label>스캐너에서 실제 입력된 문자</label><input id="scanner-test" class="input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="이 칸을 터치한 뒤 바코드를 스캔하세요"></div>
+ <div class="field"><label>자동 보정한 바코드 번호</label><div class="input" id="scanner-test-status" style="font-family:monospace;display:flex;align-items:center;min-height:52px">스캔 전</div></div></div>
+ <p class="note">스캔해도 아무 글자도 나오지 않으면 스캐너에서 CODE 128·CODE 39 활성화, Bluetooth HID 모드 및 Enter 접미사 설정을 확인해 주세요. 기종에 따라 설정법이 다릅니다.</p>
+ </div>
+ <div class="admin-box"><h3>바코드 여러 개 자동 만들기</h3>
+ <form data-form="bulk" class="form-grid">
+ <div class="field"><label>바코드 접두어 (짧을수록 인식에 유리)</label><input class="input" name="prefix" value="SC" maxlength="12" pattern="[A-Za-z0-9-]{2,12}" required></div>
+ <div class="field"><label>발행할 바코드 종류 수</label><select name="count" class="select">${[5,10,20,30,50,100].map(n=>`<option value="${n}" ${n===20?"selected":""}>${n}개</option>`).join("")}</select></div>
+ <div class="form-actions full" style="margin:0"><button class="btn btn-cyan" type="submit">+ 바코드 일괄 생성하기</button></div>
+ </form><p class="note">기본 접두어 SC와 짧은 6자리 코드로 만듭니다. 새 인쇄물에는 영문 인식에 유리한 CODE 128을 사용합니다. 같은 번호를 여러 장 인쇄해도 모두 이용할 수 있습니다.</p></div>
+ <div class="admin-box"><h3>바코드 한 번에 출력하기</h3>
+ <p class="body-copy">등록된 모든 바코드를 <strong>가로 5cm × 세로 2.7cm</strong>의 흰색 라벨로 인쇄합니다. 맨 위에는 부스 안내 문구, 가운데는 짧은 바코드, 맨 아래는 바코드 번호가 들어갑니다.</p>
+ <div class="print-tools">
+   <div class="field"><label for="print-copies">번호별 인쇄 매수 (같은 바코드 반복 인쇄)</label><select class="select" id="print-copies">${[1,2,3,5,10,20].map(n=>`<option value="${n}">${n}장씩</option>`).join("")}</select></div>
+   <button class="btn btn-primary" data-action="print-all" type="button" ${!db.barcodes.length?"disabled":""}>▣ 바코드 한 번에 출력하기 (${db.barcodes.length}종)</button>
+ </div>
+ <p class="note">A4 용지에 여러 라벨이 자동 배치됩니다. 실제 출력 시 <b>배율 100% / 실제 크기</b>를 선택하고 머리글·바닥글은 끄세요. 인쇄 창에서 PDF 저장도 가능합니다.</p>
+ </div>
+ <div class="admin-box"><h3>등록된 바코드 <span class="badge">총 ${db.barcodes.length}종 · 반복 참여 가능</span></h3>
+ <div class="item-list">${db.barcodes.length?db.barcodes.slice().reverse().map(b=>`<div class="list-item"><div><h4><span class="dot"></span><code>${esc(b.code)}</code></h4><p>몇 번이든 참여 가능 · 번호별 인쇄 매수 설정 적용</p></div><div class="actions"><button class="btn btn-small btn-ghost" data-action="print-one" data-id="${esc(b.id)}">이 번호 인쇄</button><button class="btn btn-small btn-red" data-action="delete-barcode" data-id="${esc(b.id)}">삭제</button></div></div>`).join(""):'<div class="empty">등록된 바코드가 없습니다.</div>'}</div></div>`;
+}
+function quizzesContent(){let q=editQuiz?db.quizzes.find(x=>x.id===editQuiz):null;
+return `<div class="kicker">QUIZ LAB</div><h2 class="display-heading">4지선다 퀴즈 등록</h2>
+<div class="admin-box"><h3>${q?"퀴즈 수정":"새로운 퀴즈 추가"}</h3>
+<form data-form="quiz"><div class="form-grid">
+<div class="field"><label>분야</label><select class="select" name="category">${["법","정치","경제","사회·문화","지리"].map(x=>`<option ${q?.category===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="field"><label>정답 번호</label><select class="select" name="answer">${[0,1,2,3].map(x=>`<option value="${x}" ${q?.answer===x?"selected":""}>${x+1}번</option>`).join("")}</select></div>
+<div class="field full"><label>문제</label><textarea class="textarea" name="question" maxlength="220" placeholder="예: 물가가 지속적으로 상승하는 현상은?" required>${esc(q?.question||"")}</textarea></div>
+${[0,1,2,3].map(i=>`<div class="field"><label>보기 ${i+1}</label><input class="input" name="choice${i}" value="${esc(q?.choices?.[i]||"")}" maxlength="90" required placeholder="${i+1}번 보기"></div>`).join("")}
+</div><div class="form-actions"><button class="btn btn-primary" type="submit">${q?"수정 저장하기":"+ 퀴즈 등록하기"}</button>${q?'<button class="btn btn-ghost" data-action="cancel-quiz" type="button">취소</button>':""}</div>
+</form></div><div class="admin-box"><h3>등록된 퀴즈 <span class="badge">${db.quizzes.filter(q=>q.active).length}개 사용 중 / 전체 ${db.quizzes.length}개</span></h3>
+<div class="item-list">${db.quizzes.length?db.quizzes.map((q,i)=>`<div class="list-item" style="${q.active?"":"opacity:.58"}"><div><h4>${i+1}. ${esc(q.question)}</h4><p><span class="badge" style="margin-left:0">${esc(q.category)}</span> 정답: ${q.answer+1}번 · ${esc(q.choices[q.answer])} · ${q.active?"사용 중":"비활성"}</p></div><div class="actions">
+<button class="btn btn-small btn-ghost" data-action="toggle-quiz" data-id="${esc(q.id)}">${q.active?"끄기":"켜기"}</button><button class="btn btn-small btn-ghost" data-action="edit-quiz" data-id="${esc(q.id)}">수정</button><button class="btn btn-small btn-red" data-action="delete-quiz" data-id="${esc(q.id)}">삭제</button></div></div>`).join(""):'<div class="empty">등록된 퀴즈가 없습니다.</div>'}</div></div>`}
+function prizesContent(){let p=editPrize?db.prizes.find(x=>x.id===editPrize):null;
+return `<div class="kicker">PRIZE SHOP</div><h2 class="display-heading">경품 등록 & 확률 관리</h2>
+<div class="notice" style="margin-bottom:18px"><strong>확률 계산법:</strong> 각 경품의 <strong>남은 수량 ÷ 전체 경품의 남은 수량</strong>으로 계산합니다. 예를 들어 A 8개, B 2개라면 A 80%, B 20%입니다. 당첨 시 수량이 1개 줄며, 수량 0개인 상품은 자동 제외됩니다.</div>
+<div class="admin-box"><h3>${p?"경품 수정":"새로운 경품 등록"}</h3><form data-form="prize"><div class="form-grid">
+<div class="field full"><label>상품 이름</label><input class="input" name="name" placeholder="예: 사회과 스티커 세트" maxlength="60" value="${esc(p?.name||"")}" required></div>
+<div class="field"><label>현재 재고 수량</label><input class="input" name="quantity" type="number" min="0" max="99999" step="1" value="${p?.quantity??10}" required></div>
+
+<div class="field full"><label>상품 사진 첨부 (선택, JPG·PNG 등)</label><input id="prize-photo" class="input" name="image" type="file" accept="image/*" style="padding:10px"></div>
+<div class="field full" id="image-preview">${draftImage?`<div class="btn-row" style="align-items:center"><img class="preview-thumb" src="${draftImage}" alt="등록 사진 미리보기"><button class="btn btn-small btn-ghost" type="button" data-action="clear-photo">사진 제거</button></div>`:'<p class="note">사진을 등록하면 당첨 결과 화면에 크게 표시됩니다. 사진은 용량을 줄여 이 브라우저에 보관합니다.</p>'}</div>
+</div><div class="form-actions"><button class="btn btn-primary" type="submit">${p?"수정 저장하기":"+ 상품 등록하기"}</button>${p?'<button class="btn btn-ghost" type="button" data-action="cancel-prize">취소</button>':""}</div>
+</form></div>
+<div class="admin-box"><h3>등록된 경품 <span class="badge">남은 ${db.prizes.reduce((s,x)=>s+x.quantity,0)}개 / 총 ${db.prizes.length}종</span></h3>
+<div class="item-list">${db.prizes.length?db.prizes.map((p,i)=>`<div class="list-item"><div class="btn-row" style="flex:1;align-items:center;min-width:0;flex-wrap:nowrap">
+${p.image?`<img class="prize-thumb" src="${p.image}" alt="${esc(p.name)}">`:`<div class="prize-thumb prize-placeholder" style="font-size:30px">★</div>`}
+<div style="min-width:0;flex:1"><h4>${esc(p.name)}</h4><p>남은 수량 <b>${p.quantity}개</b> · <b style="color:var(--yellow)">${rate(p).toFixed(1)}%</b></p><div class="progress"><div style="width:${rate(p).toFixed(2)}%"></div></div></div></div>
+<div class="actions"><button class="btn btn-small btn-ghost" data-action="edit-prize" data-id="${esc(p.id)}">수정</button><button class="btn btn-small btn-red" data-action="delete-prize" data-id="${esc(p.id)}">삭제</button></div></div>`).join(""):'<div class="empty">아직 경품이 없습니다. 이름, 사진, 수량을 등록해 주세요.</div>'}</div></div>`}
+function historyContent(){return `<div class="kicker">WINNER LOG</div><h2 class="display-heading">당첨 내역</h2>
+<div class="btn-row" style="margin:10px 0 18px">
+  <button class="btn btn-cyan" data-action="export-csv">내역 CSV 내려받기</button>
+  <button class="btn btn-red" data-action="clear-draw-history" ${db.draws.length?"":"disabled"}>당첨 내역만 초기화</button>
+  <span class="badge">당첨 기록 ${money(db.draws.length)}건</span>
+</div>
+${db.draws.length?`<div class="table-wrap"><table class="data-table"><thead><tr><th>당첨 일시</th><th>복권 번호</th><th>상품</th></tr></thead><tbody>${db.draws.slice().reverse().map(d=>`<tr><td>${esc(dateStr(d.at))}</td><td>${esc(d.code)}</td><td><strong>${esc(d.prizeName)}</strong></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">아직 당첨자가 없습니다.</div>'}
+<p class="note" style="margin-top:13px">당첨 내역만 초기화하면 기록만 삭제됩니다. <strong>경품 재고, 상품 정보, 바코드, 퀴즈는 초기화되지 않습니다.</strong> 이전 당첨에서 차감된 재고도 자동으로 복구되지 않습니다. 같은 바코드로 여러 번 참여한 기록은 각각 저장됩니다.</p>`}
+function settingsContent(){return `<div class="kicker">BACKUP & SAFETY</div><h2 class="display-heading">설정 / 데이터 백업</h2>
+<div class="admin-box"><h3>행사 데이터 파일</h3><p class="body-copy">복권, 퀴즈, 경품 사진·재고, 당첨 내역을 JSON 파일로 백업하거나 불러올 수 있어요. 행사 전후로 백업하는 것을 권장합니다.</p>
+<div class="btn-row"><button class="btn btn-cyan" data-action="export-json">전체 백업 파일 저장</button><label class="btn btn-ghost" for="import-json" style="cursor:pointer">백업 파일 불러오기</label><input type="file" id="import-json" accept=".json,application/json" style="display:none"></div></div>
+<div class="admin-box"><h3>오락실 효과음 설정</h3>
+ <p class="body-copy">버튼 클릭, 정답·오답, 룰렛 회전, 경품 당첨 때 복고풍 전자음이 납니다. 인터넷 연결이 필요하지 않으며 설정이 자동 저장됩니다.</p>
+ <div class="sound-settings"><button class="btn btn-ghost" data-action="toggle-sound">${soundEnabled?"♫ 효과음 끄기":"♩ 효과음 켜기"}</button>
+ <label for="sound-volume" class="field-label">소리 크기</label>
+ <input class="sound-slider" id="sound-volume" type="range" min="0" max="100" step="5" value="${soundVolume}" aria-label="효과음 크기">
+ <span class="sound-value" id="sound-volume-value">${soundVolume}%</span>
+ <button class="btn btn-cyan btn-small" data-action="test-sound">▶ 소리 들어보기</button></div>
+ </div>
+ <div class="admin-box"><h3>관리자 PIN 변경</h3><form data-form="change-pin"><div class="form-grid"><div class="field"><label>현재 PIN</label><input class="input" name="old" type="password" inputmode="numeric" required></div><div class="field"><label>새 PIN (4~8자리)</label><input class="input" name="next" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></div></div><div class="form-actions"><button class="btn btn-ghost" type="submit">PIN 변경</button></div></form></div>
+<div class="admin-box"><h3>행사 초기화</h3><p class="body-copy">퀴즈는 기본 30문항 + 쉬운 19문항(총 49문항)으로 복원하고 바코드·경품·당첨 내역을 모두 지웁니다. 되돌릴 수 없으므로 먼저 백업해 주세요.</p><button class="btn btn-red" data-action="reset-data">행사 데이터 초기화</button></div>
+<div class="notice warn">이 웹앱은 서버 없이 동작하는 단일 기기용 버전입니다. 인터넷이 연결되어도 기기마다 경품 재고가 자동으로 동기화되지는 않습니다. 카메라 사용은 브라우저와 접속 환경에 따라 HTTPS 환경이 필요할 수 있습니다.</div>`}
+
+/* CODE 128 B: 영문 대문자·숫자·하이픈을 짧고 선명하게 인쇄.
+   종전 CODE 39 라벨은 그대로 사용 가능하며 새 인쇄물만 CODE 128로 발행한다. */
+const code128Widths="212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112".split(" ");
+function barcodeSvg(code){
+ const chars=[...code].map(c=>c.charCodeAt(0)-32);
+ if(chars.some(v=>v<0||v>95))return "";
+ const vals=[104,...chars];
+ let sum=104;
+ for(let i=1;i<vals.length;i++)sum+=i*vals[i];
+ vals.push(sum%103,106);
+ let x=12,bars="";
+ for(const v of vals){
+   const pat=code128Widths[v];
+   for(let i=0;i<pat.length;i++){
+     const w=Number(pat[i]);
+     if(i%2===0)bars+=`<rect x="${x}" y="0" width="${w}" height="64" fill="#000"/>`;
+     x+=w;
+   }
+ }
+ const width=x+12;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 64" preserveAspectRatio="none" role="img" aria-label="${esc(code)}"><rect width="${width}" height="64" fill="#fff"/>${bars}</svg>`;
+}
+function printTickets(items,copies=1){
+ if(!items.length){toast("인쇄할 바코드가 없습니다.");return}
+ copies=Math.max(1,Math.min(20,Number(copies)||1));
+ if(items.some(b=>b.code.length>14))toast("번호가 긴 바코드는 5cm 라벨에서 인식이 어려울 수 있습니다. 테스트 인쇄를 권장합니다.");
+ const w=window.open("","_blank");
+ if(!w){toast("팝업이 차단되었습니다. 인쇄 팝업을 허용해 주세요.");return}
+ const cards=items.flatMap(b=>Array.from({length:copies},()=>`<article class="ticket">
+    <div class="instruction">경기도 중등 사회교육 연구회<br>부스로 가져오세요!</div>
+    <div class="bar">${barcodeSvg(b.code)}</div>
+    <div class="code">${esc(b.code)}</div>
+  </article>`)).join("");
+ w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사회과 오락실 · 바코드 라벨 인쇄</title>
+ <style>
+ *{box-sizing:border-box}
+ @page{size:A4;margin:8mm}
+ html,body{margin:0;padding:0;background:white;color:black;font-family:"Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif}
+ .wrap{display:grid;grid-template-columns:repeat(3,50mm);grid-auto-rows:27mm;column-gap:5mm;row-gap:3mm;justify-content:start}
+ .ticket{width:50mm;height:27mm;background:#fff;border:0.3mm solid #ddd;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1mm 1.5mm;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+ .instruction{font-size:6.4pt;font-weight:700;line-height:1.1;text-align:center;white-space:normal;letter-spacing:-.2pt}
+ .bar{height:12mm;width:45mm;display:flex;justify-content:center;align-items:center;overflow:hidden}
+ .bar svg{display:block;width:100%;height:100%}
+ .code{font:700 8pt "Courier New",monospace;letter-spacing:.65pt;line-height:1.1;text-align:center}
+ @media screen{body{padding:10mm;background:#f2f2f2}.ticket{box-shadow:0 1px 4px #bbb}}
+ @media print{html,body{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap{margin:0}.ticket{box-shadow:none}}
+ </style></head><body><div class="wrap">${cards}</div></body></html>`);
+ w.document.close();
+ setTimeout(()=>{try{w.focus();w.print()}catch(e){}},450);
+}
+function download(name,content,mime){
+ const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function resetEditor(){editQuiz=null;editPrize=null;draftImage=""}
+function changeTab(t){if(!authorized)return;tab=t;resetEditor();render()}
+function checkCode(raw){
+ if(view!=="play"||playStage!=="scan")return;
+ clearAutoScan();
+ const code=scanRegisteredCode(raw)||normalizeScanCode(raw);
+ const b=db.barcodes.find(x=>x.code===code);
+ if(!b){playError="등록되지 않은 바코드입니다. 스캔 결과("+String(code).slice(0,24)+")를 확인해 주세요. 한글 자판 또는 스캐너 설정도 점검해 주세요.";render();return}
+ if(!db.quizzes.some(x=>x.active)){playError="현재 등록된 퀴즈가 없습니다. 운영자에게 문의해 주세요.";render();return}
+ if(!stock().length){playError="현재 남아 있는 경품이 없습니다. 운영자에게 문의해 주세요.";render();return}
+ currentBarcode=code;lastQuizId=null;wrongAnswers=[];playError="";playFx("scan");setQuiz();
+}
+function setQuiz(){
+ const qs=db.quizzes.filter(q=>q.active&&q.id!==lastQuizId),pool=qs.length?qs:db.quizzes.filter(q=>q.active);
+ if(!pool.length){playStage="scan";playError="활성화된 문제가 없습니다.";render();return}
+ const q=pick(pool);lastQuizId=q.id;
+ currentQuiz={id:q.id,category:q.category,question:q.question,options:shuffle(q.choices.map((text,i)=>({text,correct:i===q.answer})))};
+ selectedAnswer=null;wrongAnswers=[];playError="";playStage="quiz";persistGame();render();
+}
+function finishAnswer(){
+ if(playStage!=="quiz"||selectedAnswer===null||!currentQuiz)return;
+ const right=currentQuiz.options[selectedAnswer].correct;
+ if(right){
+   playFx("correct");
+   playStage="wheelReady";playError="";selectedAnswer=null;
+   window.wheelItems=null;persistGame();render();
+ }else{
+   playFx("wrong");
+   if(!wrongAnswers.includes(selectedAnswer))wrongAnswers.push(selectedAnswer);
+   selectedAnswer=null;playError="다시 한번 생각해 보세요! 화이팅!";
+   persistGame();render();
+ }
+}
+function spin(){
+ if(playStage!=="wheelReady"||wheelBusy||!currentBarcode)return;
+ db=readStore();
+ const b=db.barcodes.find(x=>x.code===currentBarcode);
+ if(!b){playStage="scan";playError="등록되지 않은 바코드입니다.";render();return}
+ const pool=stock().map(p=>({...p}));
+ if(!pool.length){playStage="scan";playError="남은 경품이 없어 추첨을 진행할 수 없습니다.";render();return}
+ const winner=sampleWeighted(pool);
+ const live=db.prizes.find(p=>p.id===winner.id);
+ if(!live||live.quantity<=0){toast("경품 재고를 확인해 주세요.");return}
+ live.quantity-=1;
+ const at=new Date().toISOString();
+ const draw={id:id(),code:currentBarcode,prizeId:winner.id,prizeName:winner.name,at};
+ db.draws.push(draw);
+ if(!save()){live.quantity+=1;db.draws.pop();return}
+ currentDrawId=draw.id;
+ window.wheelItems=pool;
+ drawPrize={...winner};
+ playStage="wheel";wheelBusy=true;wheelAngle=0;persistGame();render();
+ playFx("spin");startWheelSound(5350);
+ const seg=wheelData(pool).find(x=>x.p.id===winner.id);
+ const jitter=(cryptorandom()-.5)*Math.min(seg.arc*.33,16);
+ const target=360*7-(seg.start+seg.arc/2)+jitter;
+ requestAnimationFrame(()=>{const w=$("#wheel");if(!w)return;w.classList.add("rotating");requestAnimationFrame(()=>{w.style.transform=`rotate(${target}deg)`})});
+ setTimeout(()=>{wheelAngle=target;wheelBusy=false;stopWheelSound();if(playStage==="wheel"){render();makeConfetti();playFx("win")}},5450);
+}
+function makeConfetti(){const box=$("#confetti");if(!box)return;box.innerHTML=Array.from({length:32},(_,i)=>`<i style="left:${Math.floor(cryptorandom()*100)}%;background:${palettes[i%palettes.length]};animation-delay:${(cryptorandom()*.7).toFixed(2)}s;transform:rotate(${i*10}deg)"></i>`).join("")}
+function clearGame(){stopWheelSound();stopScanner();clearAutoScan();currentBarcode=null;currentDrawId=null;drawPrize=null;currentQuiz=null;lastQuizId=null;selectedAnswer=null;playStage="scan";playError="";wheelAngle=0;window.wheelItems=null;wrongAnswers=[];persistGame();render()}
+async function shrinkImage(file){
+ if(!file.type.startsWith("image/"))throw Error("이미지 파일만 업로드할 수 있어요.");
+ if(file.size>15*1024*1024)throw Error("이미지는 15MB 이하로 업로드해 주세요.");
+ const url=URL.createObjectURL(file);
+ try{
+ const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error("사진을 열 수 없습니다."));img.src=url});
+ let w=img.naturalWidth,h=img.naturalHeight,scale=Math.min(1,540/Math.max(w,h));w=Math.round(w*scale);h=Math.round(h*scale);
+ const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+ return canvas.toDataURL("image/jpeg",.76)
+ }finally{URL.revokeObjectURL(url)}
+}
+function sanitizeBackup(obj){
+ if(!obj||typeof obj!=="object"||!Array.isArray(obj.barcodes)||!Array.isArray(obj.quizzes)||!Array.isArray(obj.prizes)||!Array.isArray(obj.draws))throw Error("올바른 백업 파일이 아닙니다.");
+ if(obj.barcodes.length>50000||obj.quizzes.length>10000||obj.prizes.length>1000||obj.draws.length>50000)throw Error("데이터가 너무 많습니다.");
+ const cleanString=(v,n=220)=>String(v??"").slice(0,n);
+ const validImg=v=>typeof v==="string"&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<2e6?v:"";
+ // 과거 백업의 사용 완료 상태는 무시한다. 같은 번호도 반복 참여할 수 있다.
+ const barcodes=obj.barcodes.map(b=>({id:cleanString(b.id,80),code:cleanString(b.code,24).toUpperCase()})).filter(b=>/^[A-Z0-9-]{4,24}$/.test(b.code));
+ const quizzes=obj.quizzes.map(q=>({id:cleanString(q.id,80),category:cleanString(q.category,20),question:cleanString(q.question),choices:Array.isArray(q.choices)?q.choices.slice(0,4).map(x=>cleanString(x,90)):[],answer:Math.floor(Number(q.answer)),active:!!q.active})).filter(q=>q.choices.length===4&&q.choices.every(Boolean)&&q.question&&q.answer>=0&&q.answer<4);
+ const prizes=obj.prizes.map(p=>({id:cleanString(p.id,80),name:cleanString(p.name,60),quantity:Math.max(0,Math.min(99999,Math.floor(Number(p.quantity)||0))),image:validImg(p.image)})).filter(p=>p.name);
+ const draws=obj.draws.map(d=>({id:cleanString(d.id,80),code:cleanString(d.code,24),prizeId:cleanString(d.prizeId,80),prizeName:cleanString(d.prizeName,60),at:cleanString(d.at,40)}));
+ return {version:2,quizPackVersion:Number(obj.quizPackVersion)||0,barcodes,quizzes,prizes,draws}
+}
+document.addEventListener("submit",async e=>{
+ const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();
+ const type=f.dataset.form,fd=new FormData(f);
+ if(type==="scan"){checkCode(fd.get("code"));return}
+ if(type==="pin"){
+  const a=String(fd.get("pin")||"");if(!/^\d{4,8}$/.test(a)){toast("PIN은 숫자 4~8자리로 입력해 주세요.");return}
+  if(pinMode==="setup"){if(a!==fd.get("pin2")){toast("PIN 확인 값이 다릅니다.");return}localStorage.setItem(PIN_KEY,pinHash(a));authorized=true;tab="overview";render();toast("운영자 PIN을 설정했습니다.")}
+  else if(pinHash(a)===localStorage.getItem(PIN_KEY)){authorized=true;tab="overview";render()}
+  else toast("PIN 번호가 올바르지 않습니다.");
+  return
+ }
+ if(!authorized)return;
+ if(type==="barcode"){
+  const code=String(fd.get("code")||"").trim().toUpperCase();
+  if(!/^[A-Z0-9-]{4,24}$/.test(code)){toast("바코드는 영문·숫자·하이픈 4~24자만 가능합니다.");return}
+  if(db.barcodes.some(x=>x.code===code)){toast("이미 등록된 바코드 번호입니다.");return}
+  db.barcodes.push({id:id(),code});if(save()){render();toast(code+" 등록 완료");}return
+ }
+ if(type==="bulk"){
+  const prefix=String(fd.get("prefix")||"").trim().toUpperCase(),count=Number(fd.get("count"));
+  if(!/^[A-Z0-9-]{2,12}$/.test(prefix)||!Number.isInteger(count)||count<1||count>100){toast("발행 조건을 확인해 주세요.");return}
+  let next=1,existing=new Set(db.barcodes.map(b=>b.code)),newCodes=[];
+  while(newCodes.length<count){
+   const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+   let suffix="";
+   for(let i=0;i<6;i++)suffix+=alphabet[Math.floor(cryptorandom()*alphabet.length)];
+   const code=prefix+"-"+suffix;
+   if(!existing.has(code)){newCodes.push({id:id(),code});existing.add(code)}
+   if(++next>2000)break
+  }
+  db.barcodes.push(...newCodes);if(save()){render();toast(newCodes.length+"장 복권을 생성했습니다.");}return
+ }
+ if(type==="quiz"){
+  const question=String(fd.get("question")||"").trim(),choices=[0,1,2,3].map(i=>String(fd.get("choice"+i)||"").trim()),answer=Number(fd.get("answer"));
+  if(!question||choices.some(c=>!c)||new Set(choices).size<4||!Number.isInteger(answer)||answer<0||answer>3){toast("문제·서로 다른 보기 4개·정답을 확인해 주세요.");return}
+  let data={category:String(fd.get("category")||"법"),question,choices,answer,active:true};
+  if(editQuiz){let old=db.quizzes.find(x=>x.id===editQuiz);if(old)Object.assign(old,data,{active:old.active})}
+  else db.quizzes.push({id:id(),...data});
+  if(save()){editQuiz=null;render();toast("퀴즈를 저장했습니다.")}return
+ }
+ if(type==="prize"){
+  const name=String(fd.get("name")||"").trim(),quantity=Number(fd.get("quantity"));
+  if(!name||!Number.isInteger(quantity)||quantity<0||quantity>99999){toast("상품명과 재고 수량을 확인해 주세요.");return}
+  const data={name,quantity,image:draftImage};
+  if(editPrize){let old=db.prizes.find(x=>x.id===editPrize);if(old)Object.assign(old,data)}else db.prizes.push({id:id(),...data});
+  if(save()){editPrize=null;draftImage="";render();toast("경품을 저장했습니다.")}return
+ }
+ if(type==="change-pin"){
+  const old=String(fd.get("old")||""),next=String(fd.get("next")||"");
+  if(pinHash(old)!==localStorage.getItem(PIN_KEY)){toast("현재 PIN이 올바르지 않습니다.");return}
+  if(!/^\d{4,8}$/.test(next)){toast("새 PIN은 숫자 4~8자리입니다.");return}
+  localStorage.setItem(PIN_KEY,pinHash(next));f.reset();toast("PIN이 변경되었습니다.");return
+ }
+});
+document.addEventListener("change",async e=>{
+ if(e.target.id==="prize-photo"){
+  if(!e.target.files?.[0])return;
+  try{draftImage=await shrinkImage(e.target.files[0]);const prev=$("#image-preview");if(prev)prev.innerHTML=`<div class="btn-row" style="align-items:center"><img class="preview-thumb" src="${draftImage}" alt="사진 미리보기"><button class="btn btn-small btn-ghost" type="button" data-action="clear-photo">사진 제거</button></div>`;toast("사진을 추가했습니다. 상품 저장을 눌러 주세요.")}
+  catch(err){toast(err.message)}return
+ }
+ if(e.target.id==="import-json"&&authorized){
+  const file=e.target.files?.[0];if(!file)return;
+  if(!confirm("현재 등록된 모든 행사 데이터를 백업 파일로 교체할까요?"))return;
+  try{let data=sanitizeBackup(JSON.parse(await file.text()));const prior=db;db=data;upgradeQuizPack(db);if(!save()){db=prior;return}resetEditor();render();toast("백업 데이터를 불러왔습니다.")}
+  catch(err){toast("불러오기 실패: "+err.message)}return
+ }
+});
+document.addEventListener("click",e=>{
+ // 클릭/터치는 같은 이벤트로 처리하여 소리가 중복되지 않습니다.
+ const button=e.target.closest("button, label.btn");
+ if(button&&!button.disabled&&button.dataset.action!=="toggle-sound"&&button.dataset.action!=="test-sound"){
+   playFx(button.dataset.action==="answer"?"select":"click");
+ }
+ const b=e.target.closest("[data-action]");if(!b)return;
+ const action=b.dataset.action,k=b.dataset.id;
+ if(action==="toggle-sound"){toggleSound();return}
+ if(action==="test-sound"){playFx("win");return}
+ if(action==="toggle-fullscreen"){toggleFullscreen();return}
+ if(action==="go-play"){setView("play");return}
+ if(action==="go-admin"){setView("admin");return}
+ if(action==="lock"){authorized=false;pinMode="login";render();return}
+ if(action==="tab"){changeTab(b.dataset.tab);return}
+ if(action==="scan-camera"){startScanner();return}
+ if(action==="stop-camera"){stopScanner();return}
+ if(action==="answer"){const i=Number(b.dataset.index);if(playStage==="quiz"&&!wrongAnswers.includes(i)){selectedAnswer=i;playError="";persistGame();render()}return}
+ if(action==="check-answer"){finishAnswer();return}
+ if(action==="spin"){spin();return}
+ if(action==="play-again"){if(!wheelBusy)clearGame();return}
+ if(!authorized)return;
+ if(action==="delete-barcode"){let x=db.barcodes.find(x=>x.id===k);if(!x)return;if(confirm("바코드 "+x.code+"을(를) 삭제할까요? 기존 당첨 기록은 유지됩니다.")){db.barcodes=db.barcodes.filter(x=>x.id!==k);save();render()}return}
+ if(action==="print-one"){let x=db.barcodes.find(x=>x.id===k);if(x)printTickets([x],$("#print-copies")?.value);return}
+ if(action==="print-all"){printTickets(db.barcodes,$("#print-copies")?.value);return}
+ if(action==="edit-quiz"){editQuiz=k;render();document.querySelector("[data-form='quiz']")?.scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(action==="cancel-quiz"){editQuiz=null;render();return}
+ if(action==="toggle-quiz"){let q=db.quizzes.find(x=>x.id===k);if(q){q.active=!q.active;save();render()}return}
+ if(action==="delete-quiz"){if(!confirm("이 문제를 삭제할까요?"))return;db.quizzes=db.quizzes.filter(x=>x.id!==k);if(editQuiz===k)editQuiz=null;save();render();return}
+ if(action==="edit-prize"){editPrize=k;draftImage=db.prizes.find(x=>x.id===k)?.image||"";render();document.querySelector("[data-form='prize']")?.scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(action==="cancel-prize"){editPrize=null;draftImage="";render();return}
+ if(action==="clear-photo"){draftImage="";let prev=$("#image-preview");if(prev)prev.innerHTML='<p class="note">사진 없음</p>';let file=$("#prize-photo");if(file)file.value="";return}
+ if(action==="delete-prize"){let p=db.prizes.find(x=>x.id===k);if(!p)return;if(!confirm("경품 '"+p.name+"'을(를) 삭제할까요?"))return;db.prizes=db.prizes.filter(x=>x.id!==k);if(editPrize===k){editPrize=null;draftImage=""}save();render();return}
+ if(action==="clear-draw-history"){
+  const count=db.draws.length;
+  if(!count){toast("초기화할 당첨 내역이 없습니다.");return}
+  if(!confirm("당첨 내역 "+count+"건을 삭제하시겠습니까?\n\n바코드·퀴즈·상품 및 현재 경품 재고는 그대로 유지됩니다.\n이전에 차감된 경품 재고는 되돌아오지 않습니다.\n삭제된 기록은 복구할 수 없습니다."))return;
+  const oldDraws=db.draws;
+  db.draws=[];
+  if(!save()){db.draws=oldDraws;return}
+  // 마지막 당첨 결과가 재접속할 때 다시 나타나지 않도록 결과 화면의 기록만 정리한다.
+  if(playStage==="wheel"){
+    currentBarcode=null;currentDrawId=null;drawPrize=null;currentQuiz=null;
+    selectedAnswer=null;playStage="scan";playError="";wheelAngle=0;
+    window.wheelItems=null;wrongAnswers=[];persistGame();
+  }else{
+    try{
+      const g=JSON.parse(localStorage.getItem(gameSessionKey)||"null");
+      if(g?.playStage==="wheel")localStorage.removeItem(gameSessionKey);
+    }catch(e){}
+  }
+  render();toast("당첨 내역 "+count+"건만 초기화했습니다. 경품 재고는 유지됩니다.");
+  return;
+ }
+ if(action==="export-csv"){
+  const rows=[["당첨 일시","복권 번호","경품명"],...db.draws.map(d=>[dateStr(d.at),d.code,d.prizeName])];
+  const csv="\ufeff"+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""').replace(/^[=+\-@]/,"'")+'"').join(",")).join("\r\n");download("사회과오락실_당첨내역.csv",csv,"text/csv;charset=utf-8");return
+ }
+ if(action==="export-json"){download("사회과오락실_백업_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(db,null,2),"application/json");return}
+ if(action==="reset-data"){if(confirm("복권·경품·당첨 내역을 모두 지우고 기본 퀴즈 49문항으로 초기화할까요?")&&confirm("마지막 확인: 초기화하면 되돌릴 수 없습니다. 계속할까요?")){db=seed();save();resetEditor();tab="overview";render();toast("초기화했습니다.")}return}
+});
+let cameraEpoch=0,zxingPromise=null;
+let autoScanTimer=null, scannerBuffer="", scannerKeyAt=0;
+
+/* 한글 두벌식 입력기에서 영문 바코드가 한글로 바뀌는 경우를 보정한다.
+   스캐너 자체가 바코드를 읽지 못한 경우는 소프트웨어로 해결할 수 없다. */
+const korKeys={
+ "ㄱ":"R","ㄲ":"R","ㄴ":"S","ㄷ":"E","ㄸ":"E","ㄹ":"F","ㅁ":"A","ㅂ":"Q","ㅃ":"Q","ㅅ":"T","ㅆ":"T",
+ "ㅇ":"D","ㅈ":"W","ㅉ":"W","ㅊ":"C","ㅋ":"Z","ㅌ":"X","ㅍ":"V","ㅎ":"G",
+ "ㅏ":"K","ㅐ":"O","ㅑ":"I","ㅒ":"O","ㅓ":"J","ㅔ":"P","ㅕ":"U","ㅖ":"P",
+ "ㅗ":"H","ㅘ":"HK","ㅙ":"HO","ㅚ":"HL","ㅛ":"Y","ㅜ":"N","ㅝ":"NJ","ㅞ":"NP","ㅟ":"NL",
+ "ㅠ":"B","ㅡ":"M","ㅢ":"ML","ㅣ":"L",
+ "ㄳ":"RT","ㄵ":"SW","ㄶ":"SG","ㄺ":"FR","ㄻ":"FA","ㄼ":"FQ","ㄽ":"FT","ㄾ":"FX","ㄿ":"FV","ㅀ":"FG","ㅄ":"QT"
+};
+const korLead=[..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"];
+const korVowels=["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+const korTail=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+function englishFromKorean(input){
+ let out="";
+ for(const ch of String(input||"")){
+   const n=ch.charCodeAt(0)-0xAC00;
+   if(n>=0&&n<11172){
+     const a=Math.floor(n/588),v=Math.floor(n%588/28),t=n%28;
+     out+=(korKeys[korLead[a]]||"")+(korKeys[korVowels[v]]||"")+(korKeys[korTail[t]]||"");
+   }else out+=korKeys[ch]||ch;
+ }
+ return out;
+}
+function normalizeScanCode(value){
+ return String(value||"").trim().toUpperCase()
+   .replace(/^\][A-Z][0-9]/,"") // 일부 스캐너가 보내는 AIM 형식 식별자
+   .replace(/^\*|\*$/g,"").replace(/[\r\n\t]/g,"");
+}
+function scanCandidates(raw){
+ return [...new Set([normalizeScanCode(raw),normalizeScanCode(englishFromKorean(raw))])];
+}
+function scanRegisteredCode(raw){
+ const candidates=scanCandidates(raw);
+ return candidates.find(c=>db.barcodes.some(x=>x.code===c))||"";
+}
+function clearAutoScan(){clearTimeout(autoScanTimer);autoScanTimer=null;scannerBuffer="";}
+function scheduleScanFromInput(){
+ if(view!=="play"||playStage!=="scan")return;
+ const input=$("#play-code");if(!input)return;
+ clearTimeout(autoScanTimer);
+ autoScanTimer=setTimeout(()=>{
+   if(view!=="play"||playStage!=="scan")return;
+   const code=scanRegisteredCode(input.value);
+   if(code){clearAutoScan();checkCode(code)}
+ },380);
+}
+function scanHardwareKey(e){
+ // e.key는 한글 IME 변환 이후의 문자일 수 있다. e.code는 물리 키 위치를 나타낸다.
+ if(/^Key[A-Z]$/.test(e.code))return e.code.slice(3);
+ if(/^Digit[0-9]$/.test(e.code))return e.code.slice(5);
+ if(/^Numpad[0-9]$/.test(e.code))return e.code.slice(6);
+ if(e.code==="Minus"||e.code==="NumpadSubtract")return "-";
+ if(/^[A-Za-z0-9*-]$/.test(e.key))return e.key.toUpperCase();
+ return null;
+}
+document.addEventListener("input",e=>{
+ if(e.target?.id==="sound-volume"){
+   soundVolume=Math.max(0,Math.min(100,Number(e.target.value)||0));
+   saveSoundPreference();
+   const amount=document.getElementById("sound-volume-value");
+   if(amount)amount.textContent=soundVolume+"%";
+   return;
+ }
+ if(e.target?.id==="play-code")scheduleScanFromInput();
+ if(e.target?.id==="scanner-test"){
+   const v=e.target.value;
+   const candidates=scanCandidates(v);
+   const correct=scanRegisteredCode(v);
+   const status=$("#scanner-test-status");
+   if(status)status.textContent=v.trim()?(correct?correct+" ✓ 등록됨":candidates[candidates.length-1]||"인식된 문자가 없습니다"):"스캔 전";
+ }
+});
+document.addEventListener("change",e=>{
+ if(e.target?.id==="sound-volume"&&soundEnabled)playFx("select");
+});
+document.addEventListener("keydown",e=>{
+ if(view!=="play"||playStage!=="scan"||scanning||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ const input=$("#play-code");if(!input)return;
+ if(e.key==="Enter"||e.key==="Tab"||e.code==="NumpadEnter"){
+   if(scannerBuffer||input.value.trim()){
+     e.preventDefault();
+     const raw=scannerBuffer||input.value;clearAutoScan();checkCode(raw);
+   }
+   return;
+ }
+ if(e.key==="Backspace"){
+   e.preventDefault();scannerBuffer=(scannerBuffer||input.value).slice(0,-1);
+   input.value=scannerBuffer;scheduleScanFromInput();return;
+ }
+ const char=scanHardwareKey(e);
+ if(char!==null){
+   e.preventDefault();
+   const now=performance.now();
+   // 스캐너는 연속 입력한다. 긴 공백 뒤 새 스캔이 시작되면 이전 입력을 비운다.
+   if(now-scannerKeyAt>1400)scannerBuffer="";
+   scannerKeyAt=now;scannerBuffer+=char;
+   input.value=scannerBuffer;
+   scheduleScanFromInput();
+   return;
+ }
+ // 물리 키 코드가 제공되지 않을 때는 입력칸의 원문을 한글 두벌식에서 복원한다.
+});
+
+function loadZxing(){
+ if(window.ZXingBrowser)return Promise.resolve(window.ZXingBrowser);
+ if(zxingPromise)return zxingPromise;
+ zxingPromise=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://unpkg.com/@zxing/browser@latest";script.onload=()=>window.ZXingBrowser?resolve(window.ZXingBrowser):reject(Error("인식 라이브러리를 불러오지 못했습니다."));script.onerror=()=>reject(Error("카메라 인식 도구를 불러오려면 인터넷 연결이 필요합니다."));document.head.appendChild(script)}).catch(e=>{zxingPromise=null;throw e});
+ return zxingPromise;
+}
+function stopScanner(){
+ cameraEpoch++;scanning=false;
+ if(scanTick){cancelAnimationFrame(scanTick);scanTick=0}
+ if(scanControls){try{scanControls.stop()}catch(e){}scanControls=null}
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ const v=$("#scan-video");if(v?.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}
+ $("#camera-layer")?.remove();
+}
+async function startScanner(){
+ if(playStage!=="scan")return;
+ if(!navigator.mediaDevices?.getUserMedia){toast("이 환경에서는 카메라를 사용할 수 없습니다. HTTPS 주소로 열거나 번호를 입력해 주세요.");return}
+ stopScanner();
+ const epoch=++cameraEpoch;scanning=true;
+ document.body.insertAdjacentHTML("beforeend",`<div class="camera-layer" id="camera-layer" role="dialog" aria-modal="true" aria-label="바코드 카메라"><div class="camera-panel"><div class="btn-row" style="justify-content:space-between;align-items:center"><h3>▣ 바코드 인식</h3><button class="btn btn-small btn-ghost" data-action="stop-camera">닫기 ✕</button></div><p class="body-copy" style="margin:0 0 13px">바코드를 밝은 곳에서 카메라 가운데에 맞춰 주세요.</p><div class="video-frame"><video id="scan-video" playsinline autoplay muted></video></div><p class="note center" id="camera-status">카메라 연결 중...</p></div></div>`);
+ const v=$("#scan-video"),stat=$("#camera-status");
+ const found=code=>{if(epoch!==cameraEpoch||!scanning)return;stopScanner();checkCode(code)};
+ try{
+  let nativeFormats=[];
+  if("BarcodeDetector" in window){try{nativeFormats=await BarcodeDetector.getSupportedFormats()}catch(e){}}
+  if(nativeFormats.includes("code_39")){
+   cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+   if(epoch!==cameraEpoch){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;return}
+   v.srcObject=cameraStream;await v.play();
+   if(stat)stat.textContent="카메라 인식 중 · CODE 39";
+   scanDetector=new BarcodeDetector({formats:["code_39"]});
+   let busy=false;const detect=async()=>{if(epoch!==cameraEpoch)return;if(!busy&&v.readyState>=2){busy=true;try{let res=await scanDetector.detect(v);if(res.length){found(res[0].rawValue);return}}catch(e){}busy=false}scanTick=requestAnimationFrame(detect)};
+   detect();
+  }else{
+   if(stat)stat.textContent="바코드 인식 도구를 불러오는 중...";
+   const zx=await loadZxing();if(epoch!==cameraEpoch)return;
+   const reader=new zx.BrowserMultiFormatReader();
+   scanControls=await reader.decodeFromConstraints({audio:false,video:{facingMode:{ideal:"environment"}}},v,(result,error,controls)=>{if(result){const code=result.getText?result.getText():String(result.text||"");found(code)}});
+   if(stat)stat.textContent="바코드를 가운데에 맞춰 주세요.";
+  }
+ }catch(e){if(epoch!==cameraEpoch)return;stopScanner();toast("카메라 실행 실패: "+(e?.message||"설정과 권한을 확인해 주세요."));}
+}
+window.addEventListener("storage",e=>{if(e.key===STORAGE&&!wheelBusy){db=readStore();if(upgradeQuizPack(db))save();render()}});
+restoreMirror().finally(()=>{if(upgradeQuizPack(db))save();restoreGame();render()});
+</script>
+</body></html>
